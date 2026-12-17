@@ -5,6 +5,8 @@ usage:
   python3 tools/publish.py check           # token + IG account check, no posting
   python3 tools/publish.py post 003         # publish posts/003 as a carousel
   python3 tools/publish.py post 003 --dry   # build URLs/caption only
+  python3 tools/publish.py reel 002         # publish reels/002/reel.mp4 as a Reel
+  python3 tools/publish.py reel 002 --check # create container only, wait until FINISHED, do not publish
 env: IG_ACCESS_TOKEN (required), IG_USER_ID (optional, auto-discovered), MEDIA_BRANCH (default: media)
 """
 import json, os, sys, time, urllib.parse, urllib.request, urllib.error
@@ -57,7 +59,7 @@ def ig_user_id():
     raise SystemExit("IG user id not found; set IG_USER_ID")
 
 
-def wait_ready(cid, tries=30):
+def wait_ready(cid, tries=60):
     for _ in range(tries):
         s = call("GET", cid, fields="status_code,status")
         if s.get("status_code") == "FINISHED":
@@ -90,6 +92,22 @@ def post(no, dry=False):
     print("PUBLISHED", json.dumps(info))
 
 
+def reel(no, check_only=False):
+    d = os.path.join(ROOT, "reels", no)
+    caption = open(os.path.join(d, "caption.txt"), encoding="utf-8").read().strip()
+    url = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/reels/{no}/reel.mp4"
+    uid = ig_user_id()
+    c = call("POST", f"{uid}/media", media_type="REELS", video_url=url, caption=caption,
+             share_to_feed="true", thumb_offset="1000")
+    wait_ready(c["id"])
+    print("container ready", c["id"])
+    if check_only:
+        return
+    pub = call("POST", f"{uid}/media_publish", creation_id=c["id"])
+    info = call("GET", pub["id"], fields="permalink,timestamp")
+    print("PUBLISHED", json.dumps(info))
+
+
 if __name__ == "__main__":
     if not os.environ.get("IG_ACCESS_TOKEN"):
         raise SystemExit("IG_ACCESS_TOKEN is not set")
@@ -101,3 +119,5 @@ if __name__ == "__main__":
         print("limit:", call("GET", f"{uid}/content_publishing_limit", fields="quota_usage,config"))
     elif cmd == "post":
         post(sys.argv[2], dry="--dry" in sys.argv)
+    elif cmd == "reel":
+        reel(sys.argv[2], check_only="--check" in sys.argv)

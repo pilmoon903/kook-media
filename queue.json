@@ -1,3 +1,16 @@
 [
-  {"no": "003", "slug": "bae-apeuda", "publish_at_kst": "2026-12-18T21:00", "type": "carousel", "status": "scheduled"}
+  {
+    "no": "003",
+    "slug": "bae-apeuda",
+    "publish_at_kst": "2026-12-18T21:00",
+    "type": "carousel",
+    "status": "scheduled"
+  },
+  {
+    "no": "002",
+    "slug": "jugeun-jasik",
+    "publish_at_kst": "2026-12-17T21:00",
+    "type": "reel",
+    "status": "scheduled"
+  }
 ]
