@@ -1,0 +1,38 @@
+<script>
+const TL=__TL__;
+// pose per scene per line
+const POSE=[['present','present','excited'],['salute','wave'],['present','wave','salute','excited'],['present','wave','salute'],['no','no','hi'],['wave','no'],['present','salute'],['love','hi']];
+const P=document.getElementById('prog');for(let i=0;i<8;i++)P.innerHTML+='<div><i></i></div>';
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+function chunks(text){const w=text.split(' ');const out=[];let c=[];for(const x of w){c.push(x);if(c.join(' ').length>22||/[.?!,]$/.test(x)&&c.length>1){out.push(c);c=[]}}if(c.length)out.push(c);return out}
+window.render=function(T){
+ let si=TL.length-1;for(let i=0;i<TL.length;i++){if(T<TL[i].start+TL[i].dur){si=i;break}}
+ const sc=TL[si],t=T-sc.start;
+ document.querySelectorAll('.scene').forEach((s,i)=>s.style.display=i==si?'flex':'none');
+ document.getElementById('bg').style.background=si==6?'#141414':'#F1EBE4';
+ document.getElementById('pg').textContent=String(si+1).padStart(2,'0')+'/08';
+ document.querySelectorAll('#prog i').forEach((b,i)=>b.style.width=(i<si?100:i>si?0:Math.min(100,t/sc.dur*100))+'%');
+ const S=document.getElementById('s'+si);
+ const lt=r=>sc.lines[Math.min(r,sc.lines.length-1)].t;
+ S.querySelectorAll('.e').forEach(el=>{let at=lt(+el.dataset.r)+(+el.dataset.d||0);
+   if(el.dataset.w!==undefined){const L=sc.lines[0];at=L.t+L.d*(0.32+0.17*(+el.dataset.w))}
+   if(si==0&&el.dataset.r=='0')at=Math.min(at,0.1+(+el.dataset.d||0));
+   const k=ease((t-at)/0.35);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*24}px)`});
+ S.querySelectorAll('.hl').forEach(el=>{const at=lt(+el.dataset.r)+(+el.dataset.d||0);el.style.setProperty('--w',ease((t-at)/0.45)*100+'%')});
+ S.querySelectorAll('.strike').forEach(el=>{const at=lt(+el.dataset.strike)+(+el.dataset.d||0);el.style.setProperty('--s',ease((t-at)/0.4)*100+'%')});
+ S.querySelectorAll('.stamp').forEach(el=>{const at=lt(+el.dataset.pop)+(+el.dataset.d||0);const x=(t-at)/0.25;const s=x<0?0:x<1?x*1.25:1.25-0.25*Math.min(1,(x-1));el.style.transform=`rotate(-8deg) scale(${s})`});
+ // line + pose
+ let li=0;sc.lines.forEach((l,i)=>{if(t>=l.t-0.05)li=i});
+ const pose=POSE[si][li]||'present';
+ document.querySelectorAll('#char>img,#char>div').forEach(im=>im.style.opacity=im.id=='c_'+pose?1:0);
+ document.getElementById('char').style.transform=`translateY(${Math.sin(T*5)*3}px)`;
+ // karaoke bubble
+ const L=sc.lines[li];const ch=chunks(L.text);const words=L.text.split(' ');
+ const tot=words.reduce((a,w)=>a+w.length+1,0);let acc=0,cur=0;const lt2=Math.max(0,t-L.t);
+ for(let i=0;i<words.length;i++){const st=L.d*acc/tot;if(lt2>=st)cur=i;acc+=words[i].length+1}
+ let n=0,ci=0;for(let i=0;i<ch.length;i++){if(cur<n+ch[i].length){ci=i;break}n+=ch[i].length;ci=i}
+ let start=0;for(let i=0;i<ci;i++)start+=ch[i].length;
+ document.getElementById('bub').innerHTML='<div>'+ch[ci].map((w,j)=>`<span class="w${start+j==cur&&t>=L.t-0.05?' on':''}">${w}</span>`).join(' ')+'</div>';
+ S.querySelectorAll('.dark .hl, #s6 .hl').forEach(el=>{el.style.color=parseFloat(el.style.getPropertyValue('--w'))>60?'#141414':''});
+}
+</script></body></html>

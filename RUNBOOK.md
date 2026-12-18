@@ -1,0 +1,52 @@
+# kook_kook.zip daily runbook (for the scheduled Claude runs)
+
+Account: Instagram @kook_kook.zip — Korean slang explained in English. Owner approved fully automatic
+creation + posting for the topics in `content/schedule.json` (series D. 연애·은근한 표현 61–80).
+One topic = carousel on day 1, reel of the same topic on day 2, posted daily at 21:00 KST.
+
+## 0. Setup (every fresh session)
+```
+git clone --depth 1 -b media https://github.com/pilmoon903/kook-media /home/user/kook-media   # attach repo first if needed
+cd /home/user/kook-media && bash pipeline/setup.sh        # must print SETUP_OK
+```
+
+## A. BUILD run (daily ~17:40 KST)
+1. Open `content/schedule.json`, find today's entry (KST date). If none or status != "todo": report and stop.
+2. **Carousel day** (`type: carousel`): write `content/NNN.py` (copy the structure of `content/061.py` exactly).
+   - Research the expression first (WebSearch): real meaning, usage, and the ORIGIN. If the origin is
+     uncertain, say so in `origin.note` ("* Origin unclear. Folk explanation."). Never invent dates or sources.
+   - Rules: every Korean sentence gets [romanization]; English is short and witty; tone is playful but never
+     explicit (no sexual detail, no slurs); the DON'T slide explains *why not*; `safe` uses ok/mid/no honestly;
+     risk "높음" topics stay innuendo-only.
+   - `caption` = 5 parts: search line "What does X mean in Korean? <emoji> Korean slang explained" → literal hook
+     → example (Korean / [romanization] / = English) → question 👇 + "📩 Send this to the friend who…" →
+     exactly 5 hashtags: #learnkorean #koreanslang #koreanphrases + 2 fitting ones.
+   - `reel`: 8 scenes (cover, literal, meaning, use, don't, cheat sheet, origin, CTA), each a list of
+     (spoken, bubble) lines, 2–4 lines per scene, total ~50–60 s. `spoken` spells Korean phonetically for the
+     English TTS (e.g. "Rah-myun mok-go gal-leh?"), `bubble` shows the real romanization. Last scene always ends
+     "Follow for more Korean. Netflix won't teach you."
+   - `reel_caption`: same 5-part template, different example/question from the carousel caption.
+   - `hero`: 8 strings of 1–3 space-separated emoji that illustrate each scene (big animated visual in the
+     empty middle of the reel). `char`: recolour the mascot to match the topic, e.g.
+     `dict(body=[r,g,b], stem=[r,g,b], speckle=bool, flesh=[r,g,b] or omit, seeds=bool)` (0–1 floats).
+     Optional `photo='NNN.jpg'` in content/ if a real image exists.
+   - Build: `python3 pipeline/build_card.py NNN` then LOOK at `/tmp/kook_card/NNN_overview.jpg` (Read tool).
+     Fix overflow/overlap (reduce *_px sizes) and rebuild until clean.
+   - Also build the reel now so tomorrow only publishes: `python3 pipeline/build_reel.py NNN --preview`,
+     look at `/tmp/kook_reel/NNN_preview.jpg`, fix, then `python3 pipeline/build_reel.py NNN`.
+   - Mark BOTH schedule entries of NNN (carousel + reel) status "built".
+3. **Reel day** (`type: reel`): it is normally already "built" by the carousel day. If not, build it as above.
+4. Commit + push to `media` (`git -c push.negotiate=true push origin HEAD:media`; on rejection fetch
+   `media` with --depth=20 and rebase). Verify `https://raw.githubusercontent.com/pilmoon903/kook-media/media/posts/NNN/slide-01.jpg` (or reels/NNN/reel.mp4) returns 200.
+5. If a Google Drive connector is available: in folder 'kook_kook 발행관리' (id 1po-0msmdMWS9aRzkTQPhXJibBemGnBfv)
+   create subfolder NNN (if missing) and upload the 8 slides + caption.txt (copy files under /home/user first;
+   reel mp4 is too large for the connector — skip it).
+6. Report: topic, what was built, link to the files, anything uncertain.
+
+## B. PUBLISH run (daily 20:58 KST)
+```
+cd /home/user/kook-media && python3 tools/publish.py today
+```
+Run once. On success it prints PUBLISHED + permalink and sets status "published" → commit + push schedule.json.
+If it prints NOT_BUILT, do not build in a hurry; report it. If the API says "API access blocked", the Meta
+developer account needs identity re-verification by the owner — report that, do not retry in a loop.

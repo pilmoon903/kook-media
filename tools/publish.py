@@ -6,6 +6,7 @@ usage:
   python3 tools/publish.py post 003         # publish posts/003 as a carousel
   python3 tools/publish.py post 003 --dry   # build URLs/caption only
   python3 tools/publish.py reel 002         # publish reels/002/reel.mp4 as a Reel
+  python3 tools/publish.py today [--dry]     # publish what content/schedule.json lists for today (KST)
   python3 tools/publish.py reel 002 --check # create container only, wait until FINISHED, do not publish
 env: IG_ACCESS_TOKEN (required), IG_USER_ID (optional, auto-discovered), MEDIA_BRANCH (default: media)
 """
@@ -92,6 +93,27 @@ def post(no, dry=False):
     print("PUBLISHED", json.dumps(info))
 
 
+def today(dry=False):
+    """Publish whatever content/schedule.json lists for today's KST date (status must be 'built')."""
+    import datetime as dt
+    sched_p = os.path.join(ROOT, "content", "schedule.json")
+    sched = json.load(open(sched_p, encoding="utf-8"))
+    kst = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date().isoformat()
+    items = [x for x in sched if x["date"] == kst]
+    if not items:
+        print("NOTHING_TODAY", kst); return
+    for x in items:
+        if x["status"] == "published":
+            print("ALREADY", x); continue
+        if x["status"] != "built":
+            raise SystemExit(f"NOT_BUILT {x}")
+        if dry:
+            print("WOULD_PUBLISH", x); continue
+        reel(x["no"]) if x["type"] == "reel" else post(x["no"])
+        x["status"] = "published"
+    json.dump(sched, open(sched_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 def reel(no, check_only=False):
     d = os.path.join(ROOT, "reels", no)
     caption = open(os.path.join(d, "caption.txt"), encoding="utf-8").read().strip()
@@ -119,5 +141,7 @@ if __name__ == "__main__":
         print("limit:", call("GET", f"{uid}/content_publishing_limit", fields="quota_usage,config"))
     elif cmd == "post":
         post(sys.argv[2], dry="--dry" in sys.argv)
+    elif cmd == "today":
+        today(dry="--dry" in sys.argv)
     elif cmd == "reel":
         reel(sys.argv[2], check_only="--check" in sys.argv)

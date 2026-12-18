@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;color:#141414;background:#F1EBE4}
+#bg{position:absolute;inset:0;background:#F1EBE4;transition:none}
+.zip{position:absolute;left:0;top:0;width:34px;height:1920px;background:repeating-linear-gradient(#FFC629 0 14px,#141414 14px 22px);border-right:6px solid #FFC629}
+#prog{position:absolute;left:90px;right:60px;top:42px;display:flex;gap:10px}
+#prog div{flex:1;height:8px;background:#d9d2c8;border-radius:4px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:#141414}
+#pg{position:absolute;right:60px;top:70px;font:26px 'DejaVu Sans Mono';color:#555}
+.scene{position:absolute;left:76px;width:788px;top:102px;height:1030px;zoom:1.18;display:flex;flex-direction:column;gap:30px}
+.tag{align-self:flex-start;background:#141414;color:#FFC629;font:bold 30px 'DejaVu Sans Mono';padding:8px 18px;letter-spacing:1px}
+.tag.red{background:#E2412B;color:#fff}
+.mono{font-family:'DejaVu Sans Mono';color:#666}
+.hl{background:linear-gradient(#FFC629,#FFC629) no-repeat 0 72%/var(--w,0%) 62%}
+.dark .hl{color:#141414}
+.e{opacity:0;transform:translateY(24px)}
+.big{font-size:150px;font-weight:900;line-height:1.02;letter-spacing:-4px}
+.h1{font-size:72px;font-weight:900;line-height:1.12;letter-spacing:-1px}
+.h2{font-size:54px;font-weight:900;line-height:1.2}
+.p{font-size:40px;line-height:1.45}
+.box{background:#FFC629;border:4px solid #141414;box-shadow:10px 10px 0 #141414;padding:24px 30px;font-size:54px;font-weight:900;align-self:flex-start}
+.stamp{position:absolute;right:10px;top:370px;background:#FFC629;border:4px solid #141414;font:900 64px 'Noto Sans CJK KR';padding:6px 24px;transform:rotate(-8deg) scale(0);}
+.words{display:flex;gap:18px}
+.wb{flex:1;border:4px solid #141414;background:#fff;text-align:center;padding:20px 0 16px;box-shadow:6px 6px 0 #141414}
+.wb b{display:block;font-size:64px;font-weight:900}.wb span{display:block;font:24px 'DejaVu Sans Mono';color:#777}.wb em{display:block;font-style:normal;font-size:32px;font-weight:700}
+.photo{width:100%;height:620px;object-fit:cover;border:4px solid #141414}
+.ex{border-top:3px solid #141414;padding-top:18px}
+.ex .lab{font:24px 'DejaVu Sans Mono';color:#666;margin-bottom:6px}
+.ex .ko{font-size:54px;font-weight:900;line-height:1.25;position:relative;display:inline-block}
+.ex .en{font-size:38px;margin-top:6px}
+.strike{position:absolute;left:0;top:52%;height:7px;background:#E2412B;width:var(--s,0%)}
+.darkbox{background:#141414;color:#F1EBE4;padding:26px 30px;font-size:36px;line-height:1.45}
+.darkbox .k{color:#FFC629;font:bold 24px 'DejaVu Sans Mono';display:block;margin-bottom:8px}
+.ok{display:inline-block;border:5px solid #2E9E4F;padding:8px 22px;font-size:58px;font-weight:900;background:#fff}
+.row{display:flex;align-items:center;font-size:46px;border-bottom:2px solid #cfc7bc;padding:12px 0}
+.row b{width:330px}.dot{width:26px;height:26px;border-radius:50%;margin-right:20px}
+.dark{color:#F1EBE4}.dark .mono{color:#aaa}
+.cta{border:4px solid #141414;background:#fff;padding:26px 30px;font-size:44px;font-weight:700;line-height:1.35;align-self:stretch}
+.pill{align-self:flex-start;border:4px solid #141414;border-radius:60px;padding:14px 30px;font-size:36px;font-weight:700;background:#fff}
+#char{position:absolute;left:60px;top:1380px;width:500px;height:440px}
+#char img{position:absolute;left:0;top:0;width:500px;height:440px;opacity:0}
+#bub{position:absolute;left:540px;top:1410px;width:500px;height:230px;background:#fff;border:6px solid #141414;border-radius:26px;box-shadow:12px 12px 0 #FFC629;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 30px;font-size:52px;font-weight:900;line-height:1.3}
+#bub>div{width:100%;word-break:keep-all}
+#bub:before{content:'';position:absolute;left:-40px;top:96px;border:20px solid transparent;border-right:24px solid #141414}
+#bub .w{padding:0 4px}#bub .w.on{background:#FFC629}
+</style></head><body>
