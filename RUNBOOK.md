@@ -23,8 +23,13 @@ cd /home/user/kook-media && bash pipeline/setup.sh        # must print SETUP_OK
      exactly 5 hashtags: #learnkorean #koreanslang #koreanphrases + 2 fitting ones.
    - `reel`: 8 scenes (cover, literal, meaning, use, don't, cheat sheet, origin, CTA), each a list of
      (spoken, bubble) lines, 2–4 lines per scene, total ~50–60 s. `spoken` spells Korean phonetically for the
-     English TTS (e.g. "Rah-myun mok-go gal-leh?"), `bubble` shows the real romanization. Last scene always ends
-     "Follow for more Korean. Netflix won't teach you."
+     English TTS (e.g. "Rah-myun mok-go gal-leh?"), `bubble` shows the real romanization.
+     HOOK (strategy 12/20): scene 1's FIRST line = the funny English literal as a short question, under 6 words
+     (e.g. "Your hand is spicy?"), so it is on screen in the first 3 s; the Korean comes second.
+     Last scene always ends with TWO lines: "Send this to the friend who …" (topic-specific, drives sends per
+     reach) then "Follow for more Korean. Netflix won't teach you."
+     Length: ~50–60 s until 12/27; from 12/28 (week 2) alternate 30–40 s and 60 s versions to compare watch time
+     (strategy doc https://claude.ai/artifact/UKtsKrHZS24e3nUBGszKZv).
    - `reel_caption`: same 5-part template, different example/question from the carousel caption.
    - `hero`: 8 strings of 1–3 space-separated emoji that illustrate each scene (big animated visual in the
      empty middle of the reel). `char`: recolour the mascot to match the topic, e.g.
@@ -50,3 +55,10 @@ cd /home/user/kook-media && python3 tools/publish.py today
 Run once. On success it prints PUBLISHED + permalink and sets status "published" → commit + push schedule.json.
 If it prints NOT_BUILT, do not build in a hurry; report it. If the API says "API access blocked", the Meta
 developer account needs identity re-verification by the owner — report that, do not retry in a loop.
+
+## C. WEEKLY INSIGHTS run (Sundays)
+1. `bash pipeline/setup.sh` is NOT needed. Run `python3 tools/insights.py 7`.
+2. Commit + push `reports/insights.md` to `media` (fetch/rebase if rejected).
+3. Reply in Korean, short: the table's key numbers (best post by sends-per-reach, reel avg watch time vs
+   length, follower change) and ONE concrete adjustment for next week, following the 4-week plan in
+   https://claude.ai/artifact/UKtsKrHZS24e3nUBGszKZv. Do not change the schedule or content rules yourself.

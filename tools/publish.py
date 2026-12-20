@@ -120,7 +120,7 @@ def reel(no, check_only=False):
     url = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/reels/{no}/reel.mp4"
     uid = ig_user_id()
     c = call("POST", f"{uid}/media", media_type="REELS", video_url=url, caption=caption,
-             share_to_feed="true", thumb_offset="1000")
+             share_to_feed="true", thumb_offset="1000", audio_name="kook kook lofi")
     wait_ready(c["id"])
     print("container ready", c["id"])
     if check_only:
