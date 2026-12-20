@@ -3,7 +3,7 @@ import sys, os, runpy
 from PIL import Image
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,os.path.join(ROOT,'pipeline'))
 from tpl import build
-N=sys.argv[1]; D=runpy.run_path(os.path.join(ROOT,'content',f'{N}.py'))['D']; D['no']=N
+N=sys.argv[1]; D=runpy.run_path(os.path.join(ROOT,'content',f'{N}.py'))['D']; D['no']=N; from numbering import post_no; D['disp']=post_no(N)
 tmp=f'/tmp/kook_card/{N}'; build(D,tmp)
 out=os.path.join(ROOT,'posts',N); os.makedirs(out,exist_ok=True)
 for i in range(1,9):

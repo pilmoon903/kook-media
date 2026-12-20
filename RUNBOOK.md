@@ -2,6 +2,10 @@
 
 Account: Instagram @kook_kook.zip — Korean slang explained in English. Owner approved fully automatic
 creation + posting for the topics in `content/schedule.json` (series D. 연애·은근한 표현 61–80).
+NUMBERING (user 12/20): the number shown on cards/reels ('SLANG.ZIP / NNN', 'next file → NNN.zip') is the
+publication order `post_no` in schedule.json (061→003, 062→004 …), not the topic number. Files/folders keep the topic
+number. The pipeline does this automatically via pipeline/numbering.py.
+
 One topic = carousel on day 1, reel of the same topic on day 2, posted daily at 21:00 KST.
 
 ## 0. Setup (every fresh session)

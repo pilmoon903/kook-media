@@ -88,7 +88,7 @@ def build(d, outdir):
     S=[]
     # 1 cover
     S.append(page(1,f'''
-<div style="margin-top:50px"><span class="tag mono">SLANG.ZIP / {N}</span></div>
+<div style="margin-top:50px"><span class="tag mono">SLANG.ZIP / {d.get('disp',N)}</span></div>
 <h1 class=ko style="font-size:{d['title_px']}px;font-weight:900;line-height:1.12;margin-top:30px;letter-spacing:-4px">{d['ko_html']}</h1>
 <div class=rom style="font-size:32px;margin-top:8px">[{d['rom']}]</div>
 <div style="font-size:{d['lit_px']}px;font-weight:900;margin-top:24px;line-height:1.14;letter-spacing:-2px">{d['lit_cover']}</div>
@@ -163,7 +163,7 @@ def build(d, outdir):
 <div style="font-size:38px;margin-top:10px;font-weight:500">= {d['short']}</div>
 <div style="margin-top:44px;border:5px solid #141414;background:#fff;padding:26px 30px;font-size:38px;line-height:1.4;font-weight:700">👉 <b>Follow</b> for more Korean<br>Netflix won't teach you.</div>
 <div style="margin-top:30px"><span class=pill>📩 Send this to someone who'd love to say it</span></div>
-<div class=mono style="margin-top:46px;font-size:28px;color:#444">next file → {int(N)+1:03d}.zip</div>'''))
+<div class=mono style="margin-top:46px;font-size:28px;color:#444">next file → {int(d.get('disp',N))+1:03d}.zip</div>'''))
     tmp=f"/tmp/kook_html/{N}"; os.makedirs(tmp,exist_ok=True)
     for i,h in enumerate(S,1):
         h=rubify(h)

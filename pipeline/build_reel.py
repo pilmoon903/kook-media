@@ -6,6 +6,7 @@ from collections import deque
 import numpy as np, soundfile as sf
 from PIL import Image
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P=os.path.join(ROOT,'pipeline','reel')
+from numbering import post_no
 N=sys.argv[1]; D=runpy.run_path(os.path.join(ROOT,'content',f'{N}.py'))['D']
 W=f'/tmp/kook_reel/{N}'; os.makedirs(W,exist_ok=True)
 POSES=['present','excited','salute','wave','no','love','hi']
@@ -96,7 +97,7 @@ def hl(txt,r,dl): return re.sub(r'<span class=hl[^>]*>(.*?)</span>',lambda m:f'<
 def strip_rom_blocks(x): return x
 nl=[len(s) for s in S]; sc=[]
 # s0 cover
-sc.append(f'''{e('tag','SLANG.ZIP / '+N)}{e('big',D['ko_html'],0,.2,f"font-size:{int(D.get('title_px',140)*1.05)}px")}
+sc.append(f'''{e('tag','SLANG.ZIP / '+post_no(N))}{e('big',D['ko_html'],0,.2,f"font-size:{int(D.get('title_px',140)*1.05)}px")}
 {e('mono',f"[{D['rom']}]",min(1,nl[0]-1),0,'font-size:34px')}{e('box',hl(D['lit_cover'].replace('<br>',' '),nl[0]-1,.9),nl[0]-1,0,'font-size:50px')}
 <div class="stamp" data-pop="{nl[0]-1}" data-d="1.6">{html.escape(D.get('stamp','WHAT?!'))}</div>''')
 # s1 literal
