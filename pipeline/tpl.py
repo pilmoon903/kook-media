@@ -18,7 +18,7 @@ body.dark{background:#141414;color:#F3EFE6}
 .ko{letter-spacing:-1px}
 .rom{font-family:'DejaVu Sans Mono',monospace;color:#5a5a5a;letter-spacing:0}
 
-.dark .rom{color:#aaa}
+.dark .rom,.ctx .rom{color:#aaa}
 .hl{background:linear-gradient(transparent 24%,#FFC629 24%,#FFC629 88%,transparent 88%);padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .scene{border-top:4px solid #141414;padding:28px 0 30px}
 .scene .s{font-size:26px;letter-spacing:1px;color:#777;margin-bottom:10px}
@@ -128,7 +128,7 @@ def build(d, outdir):
 <div style="margin-top:32px">{''.join(scene(*s) for s in d['use'])}</div>
 <div style="background:#141414;color:#F3EFE6;padding:28px 32px;margin-top:4px">
  <div class=mono style="font-size:26px;color:#FFC629;margin-bottom:12px;font-weight:700">{d['ctx_title']}</div>
- <div style="font-size:31px;line-height:1.5">{d['ctx']}</div></div>'''))
+ <div class=ctx style="font-size:31px;line-height:1.5">{d['ctx']}</div></div>'''))
     # 5 don't
     S.append(page(5,f'''
 <div style="margin-top:56px"><span class="tag mono" style="background:#D93025;color:#fff">STEP 4 · DON'T</span></div>

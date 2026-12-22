@@ -99,7 +99,7 @@ nl=[len(s) for s in S]; sc=[]
 # s0 cover
 sc.append(f'''{e('tag','SLANG.ZIP / '+post_no(N))}{e('big',D['ko_html'],0,.2,f"font-size:{int(D.get('title_px',140)*1.05)}px")}
 {e('mono',f"[{D['rom']}]",min(1,nl[0]-1),0,'font-size:34px')}{e('box',hl(D['lit_cover'].replace('<br>',' '),nl[0]-1,.9),nl[0]-1,0,'font-size:50px')}
-<div class="stamp" data-pop="{nl[0]-1}" data-d="1.6">{html.escape(D.get('stamp','WHAT?!'))}</div>''')
+<div class="stamp" style="top:{D.get('stamp_top',370)}px" data-pop="{nl[0]-1}" data-d="1.6">{html.escape(D.get('stamp','WHAT?!'))}</div>''')
 # s1 literal
 wb=''.join(f'<div class="wb e" data-r="0" data-w="{i}" data-n="{len(D["words"])}"><b>{a}</b><span>{b}</span><em>{c}</em></div>' for i,(a,b,c) in enumerate(D['words']))
 sc.append(f'''{e('tag','STEP 1 · LITERAL')}<div class="words">{wb}</div>
