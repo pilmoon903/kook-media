@@ -80,12 +80,12 @@
  {
   "date": "2026-12-24",
   "time_kst": "21:00",
-  "no": "064",
+  "no": "003",
   "type": "carousel",
-  "ko": "금사빠",
-  "rom": "geumsappa",
-  "literal": "Falls in love at gold speed",
-  "meaning_ko": "금방 사랑에 빠지는 사람",
+  "ko": "배가 아프다",
+  "rom": "baega apeuda",
+  "literal": "My stomach hurts",
+  "meaning_ko": "남이 잘되면 질투 난다",
   "risk": "낮음",
   "status": "todo",
   "post_no": "006"
@@ -93,12 +93,12 @@
  {
   "date": "2026-12-25",
   "time_kst": "21:00",
-  "no": "064",
+  "no": "003",
   "type": "reel",
-  "ko": "금사빠",
-  "rom": "geumsappa",
-  "literal": "Falls in love at gold speed",
-  "meaning_ko": "금방 사랑에 빠지는 사람",
+  "ko": "배가 아프다",
+  "rom": "baega apeuda",
+  "literal": "My stomach hurts",
+  "meaning_ko": "남이 잘되면 질투 난다",
   "risk": "낮음",
   "status": "todo",
   "post_no": "006"
@@ -106,12 +106,12 @@
  {
   "date": "2026-12-26",
   "time_kst": "21:00",
-  "no": "065",
+  "no": "004",
   "type": "carousel",
-  "ko": "밀당",
-  "rom": "mildang",
-  "literal": "Push and pull",
-  "meaning_ko": "연애 밀고 당기기",
+  "ko": "입이 싸다",
+  "rom": "ibi ssada",
+  "literal": "Your mouth is cheap",
+  "meaning_ko": "비밀을 못 지킨다",
   "risk": "낮음",
   "status": "todo",
   "post_no": "007"
@@ -119,12 +119,12 @@
  {
   "date": "2026-12-27",
   "time_kst": "21:00",
-  "no": "065",
+  "no": "004",
   "type": "reel",
-  "ko": "밀당",
-  "rom": "mildang",
-  "literal": "Push and pull",
-  "meaning_ko": "연애 밀고 당기기",
+  "ko": "입이 싸다",
+  "rom": "ibi ssada",
+  "literal": "Your mouth is cheap",
+  "meaning_ko": "비밀을 못 지킨다",
   "risk": "낮음",
   "status": "todo",
   "post_no": "007"
@@ -132,12 +132,12 @@
  {
   "date": "2026-12-28",
   "time_kst": "21:00",
-  "no": "066",
+  "no": "005",
   "type": "carousel",
-  "ko": "모태솔로",
-  "rom": "motae sollo",
-  "literal": "Single since the womb",
-  "meaning_ko": "연애 경험 없음",
+  "ko": "간이 배 밖으로 나왔다",
+  "rom": "gani bae bakkeuro nawatda",
+  "literal": "Your liver came out of your belly",
+  "meaning_ko": "겁이 없어졌다, 간이 커졌다",
   "risk": "낮음",
   "status": "todo",
   "post_no": "008"
@@ -145,12 +145,12 @@
  {
   "date": "2026-12-29",
   "time_kst": "21:00",
-  "no": "066",
+  "no": "005",
   "type": "reel",
-  "ko": "모태솔로",
-  "rom": "motae sollo",
-  "literal": "Single since the womb",
-  "meaning_ko": "연애 경험 없음",
+  "ko": "간이 배 밖으로 나왔다",
+  "rom": "gani bae bakkeuro nawatda",
+  "literal": "Your liver came out of your belly",
+  "meaning_ko": "겁이 없어졌다, 간이 커졌다",
   "risk": "낮음",
   "status": "todo",
   "post_no": "008"
@@ -158,19 +158,123 @@
  {
   "date": "2026-12-30",
   "time_kst": "21:00",
-  "no": "067",
+  "no": "006",
   "type": "carousel",
-  "ko": "고무신 거꾸로 신다",
-  "rom": "gomusin geokkuro sinda",
-  "literal": "Wear rubber shoes backward",
-  "meaning_ko": "군대 간 애인을 차다",
-  "risk": "중간",
+  "ko": "손이 참 크다",
+  "rom": "soni cham keuda",
+  "literal": "Your hands are really big",
+  "meaning_ko": "씀씀이·인심이 후하다",
+  "risk": "낮음",
   "status": "todo",
   "post_no": "009"
  },
  {
   "date": "2026-12-31",
   "time_kst": "21:00",
+  "no": "006",
+  "type": "reel",
+  "ko": "손이 참 크다",
+  "rom": "soni cham keuda",
+  "literal": "Your hands are really big",
+  "meaning_ko": "씀씀이·인심이 후하다",
+  "risk": "낮음",
+  "status": "todo",
+  "post_no": "009"
+ },
+ {
+  "date": "",
+  "time_kst": "21:00",
+  "no": "064",
+  "type": "carousel",
+  "ko": "금사빠",
+  "rom": "geumsappa",
+  "literal": "Falls in love at gold speed",
+  "meaning_ko": "금방 사랑에 빠지는 사람",
+  "risk": "낮음",
+  "status": "hold",
+  "post_no": ""
+ },
+ {
+  "date": "",
+  "time_kst": "21:00",
+  "no": "064",
+  "type": "reel",
+  "ko": "금사빠",
+  "rom": "geumsappa",
+  "literal": "Falls in love at gold speed",
+  "meaning_ko": "금방 사랑에 빠지는 사람",
+  "risk": "낮음",
+  "status": "hold",
+  "post_no": ""
+ },
+ {
+  "date": "",
+  "time_kst": "21:00",
+  "no": "065",
+  "type": "carousel",
+  "ko": "밀당",
+  "rom": "mildang",
+  "literal": "Push and pull",
+  "meaning_ko": "연애 밀고 당기기",
+  "risk": "낮음",
+  "status": "hold",
+  "post_no": ""
+ },
+ {
+  "date": "",
+  "time_kst": "21:00",
+  "no": "065",
+  "type": "reel",
+  "ko": "밀당",
+  "rom": "mildang",
+  "literal": "Push and pull",
+  "meaning_ko": "연애 밀고 당기기",
+  "risk": "낮음",
+  "status": "hold",
+  "post_no": ""
+ },
+ {
+  "date": "",
+  "time_kst": "21:00",
+  "no": "066",
+  "type": "carousel",
+  "ko": "모태솔로",
+  "rom": "motae sollo",
+  "literal": "Single since the womb",
+  "meaning_ko": "연애 경험 없음",
+  "risk": "낮음",
+  "status": "hold",
+  "post_no": ""
+ },
+ {
+  "date": "",
+  "time_kst": "21:00",
+  "no": "066",
+  "type": "reel",
+  "ko": "모태솔로",
+  "rom": "motae sollo",
+  "literal": "Single since the womb",
+  "meaning_ko": "연애 경험 없음",
+  "risk": "낮음",
+  "status": "hold",
+  "post_no": ""
+ },
+ {
+  "date": "",
+  "time_kst": "21:00",
+  "no": "067",
+  "type": "carousel",
+  "ko": "고무신 거꾸로 신다",
+  "rom": "gomusin geokkuro sinda",
+  "literal": "Wear rubber shoes backward",
+  "meaning_ko": "군대 간 애인을 차다",
+  "risk": "중간",
+  "status": "hold",
+  "post_no": ""
+ },
+ {
+  "date": "",
+  "time_kst": "21:00",
   "no": "067",
   "type": "reel",
   "ko": "고무신 거꾸로 신다",
@@ -178,11 +282,11 @@
   "literal": "Wear rubber shoes backward",
   "meaning_ko": "군대 간 애인을 차다",
   "risk": "중간",
-  "status": "todo",
-  "post_no": "009"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-01",
+  "date": "",
   "time_kst": "21:00",
   "no": "068",
   "type": "carousel",
@@ -191,11 +295,11 @@
   "literal": "Blowing wind",
   "meaning_ko": "바람나다, 외도",
   "risk": "중간",
-  "status": "todo",
-  "post_no": "010"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-02",
+  "date": "",
   "time_kst": "21:00",
   "no": "068",
   "type": "reel",
@@ -204,11 +308,11 @@
   "literal": "Blowing wind",
   "meaning_ko": "바람나다, 외도",
   "risk": "중간",
-  "status": "todo",
-  "post_no": "010"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-03",
+  "date": "",
   "time_kst": "21:00",
   "no": "069",
   "type": "carousel",
@@ -217,11 +321,11 @@
   "literal": "Transfer dating",
   "meaning_ko": "헤어지자마자 새 연애",
   "risk": "중간",
-  "status": "todo",
-  "post_no": "011"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-04",
+  "date": "",
   "time_kst": "21:00",
   "no": "069",
   "type": "reel",
@@ -230,11 +334,11 @@
   "literal": "Transfer dating",
   "meaning_ko": "헤어지자마자 새 연애",
   "risk": "중간",
-  "status": "todo",
-  "post_no": "011"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-05",
+  "date": "",
   "time_kst": "21:00",
   "no": "070",
   "type": "carousel",
@@ -243,11 +347,11 @@
   "literal": "Bean pods are over your eyes",
   "meaning_ko": "사랑에 눈이 멀었다",
   "risk": "낮음",
-  "status": "todo",
-  "post_no": "012"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-06",
+  "date": "",
   "time_kst": "21:00",
   "no": "070",
   "type": "reel",
@@ -256,11 +360,11 @@
   "literal": "Bean pods are over your eyes",
   "meaning_ko": "사랑에 눈이 멀었다",
   "risk": "낮음",
-  "status": "todo",
-  "post_no": "012"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-07",
+  "date": "",
   "time_kst": "21:00",
   "no": "071",
   "type": "carousel",
@@ -269,11 +373,11 @@
   "literal": "Even straw sandals come in pairs",
   "meaning_ko": "누구에게나 짝은 있다",
   "risk": "낮음",
-  "status": "todo",
-  "post_no": "013"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-08",
+  "date": "",
   "time_kst": "21:00",
   "no": "071",
   "type": "reel",
@@ -282,11 +386,11 @@
   "literal": "Even straw sandals come in pairs",
   "meaning_ko": "누구에게나 짝은 있다",
   "risk": "낮음",
-  "status": "todo",
-  "post_no": "013"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-09",
+  "date": "",
   "time_kst": "21:00",
   "no": "072",
   "type": "carousel",
@@ -295,11 +399,11 @@
   "literal": "Build an iron wall",
   "meaning_ko": "작업을 철벽 방어하다",
   "risk": "낮음",
-  "status": "todo",
-  "post_no": "014"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-10",
+  "date": "",
   "time_kst": "21:00",
   "no": "072",
   "type": "reel",
@@ -308,11 +412,11 @@
   "literal": "Build an iron wall",
   "meaning_ko": "작업을 철벽 방어하다",
   "risk": "낮음",
-  "status": "todo",
-  "post_no": "014"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-11",
+  "date": "",
   "time_kst": "21:00",
   "no": "073",
   "type": "carousel",
@@ -321,11 +425,11 @@
   "literal": "Sleep, then go",
   "meaning_ko": "오늘 자고 가",
   "risk": "높음",
-  "status": "todo",
-  "post_no": "015"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-12",
+  "date": "",
   "time_kst": "21:00",
   "no": "073",
   "type": "reel",
@@ -334,11 +438,11 @@
   "literal": "Sleep, then go",
   "meaning_ko": "오늘 자고 가",
   "risk": "높음",
-  "status": "todo",
-  "post_no": "015"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-13",
+  "date": "",
   "time_kst": "21:00",
   "no": "074",
   "type": "carousel",
@@ -347,11 +451,11 @@
   "literal": "Fire Friday",
   "meaning_ko": "불타는 금요일 밤",
   "risk": "낮음",
-  "status": "todo",
-  "post_no": "016"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-14",
+  "date": "",
   "time_kst": "21:00",
   "no": "074",
   "type": "reel",
@@ -360,11 +464,11 @@
   "literal": "Fire Friday",
   "meaning_ko": "불타는 금요일 밤",
   "risk": "낮음",
-  "status": "todo",
-  "post_no": "016"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-15",
+  "date": "",
   "time_kst": "21:00",
   "no": "075",
   "type": "carousel",
@@ -373,11 +477,11 @@
   "literal": "Male people friend",
   "meaning_ko": "이성인 그냥 친구",
   "risk": "낮음",
-  "status": "todo",
-  "post_no": "017"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-16",
+  "date": "",
   "time_kst": "21:00",
   "no": "075",
   "type": "reel",
@@ -386,11 +490,11 @@
   "literal": "Male people friend",
   "meaning_ko": "이성인 그냥 친구",
   "risk": "낮음",
-  "status": "todo",
-  "post_no": "017"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-17",
+  "date": "",
   "time_kst": "21:00",
   "no": "076",
   "type": "carousel",
@@ -399,11 +503,11 @@
   "literal": "Older-up, younger-down",
   "meaning_ko": "여자가 연상인 커플",
   "risk": "낮음",
-  "status": "todo",
-  "post_no": "018"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-18",
+  "date": "",
   "time_kst": "21:00",
   "no": "076",
   "type": "reel",
@@ -412,11 +516,11 @@
   "literal": "Older-up, younger-down",
   "meaning_ko": "여자가 연상인 커플",
   "risk": "낮음",
-  "status": "todo",
-  "post_no": "018"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-19",
+  "date": "",
   "time_kst": "21:00",
   "no": "077",
   "type": "carousel",
@@ -425,11 +529,11 @@
   "literal": "The perilla leaf debate",
   "meaning_ko": "애인이 내 친구 깻잎 떼주면 바람?",
   "risk": "중간",
-  "status": "todo",
-  "post_no": "019"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-20",
+  "date": "",
   "time_kst": "21:00",
   "no": "077",
   "type": "reel",
@@ -438,11 +542,11 @@
   "literal": "The perilla leaf debate",
   "meaning_ko": "애인이 내 친구 깻잎 떼주면 바람?",
   "risk": "중간",
-  "status": "todo",
-  "post_no": "019"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-21",
+  "date": "",
   "time_kst": "21:00",
   "no": "078",
   "type": "carousel",
@@ -451,11 +555,11 @@
   "literal": "Taste the saltiness",
   "meaning_ko": "마음을 떠보다",
   "risk": "중간",
-  "status": "todo",
-  "post_no": "020"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-22",
+  "date": "",
   "time_kst": "21:00",
   "no": "078",
   "type": "reel",
@@ -464,11 +568,11 @@
   "literal": "Taste the saltiness",
   "meaning_ko": "마음을 떠보다",
   "risk": "중간",
-  "status": "todo",
-  "post_no": "020"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-23",
+  "date": "",
   "time_kst": "21:00",
   "no": "079",
   "type": "carousel",
@@ -477,11 +581,11 @@
   "literal": "The trash car leaves, a Benz arrives",
   "meaning_ko": "이별 뒤 더 좋은 사람이 온다",
   "risk": "중간",
-  "status": "todo",
-  "post_no": "021"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-24",
+  "date": "",
   "time_kst": "21:00",
   "no": "079",
   "type": "reel",
@@ -490,11 +594,11 @@
   "literal": "The trash car leaves, a Benz arrives",
   "meaning_ko": "이별 뒤 더 좋은 사람이 온다",
   "risk": "중간",
-  "status": "todo",
-  "post_no": "021"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-25",
+  "date": "",
   "time_kst": "21:00",
   "no": "080",
   "type": "carousel",
@@ -503,11 +607,11 @@
   "literal": "Flower snake",
   "meaning_ko": "돈 노리고 접근하는 사람",
   "risk": "높음",
-  "status": "todo",
-  "post_no": "022"
+  "status": "hold",
+  "post_no": ""
  },
  {
-  "date": "2027-01-26",
+  "date": "",
   "time_kst": "21:00",
   "no": "080",
   "type": "reel",
@@ -516,7 +620,7 @@
   "literal": "Flower snake",
   "meaning_ko": "돈 노리고 접근하는 사람",
   "risk": "높음",
-  "status": "todo",
-  "post_no": "022"
+  "status": "hold",
+  "post_no": ""
  }
 ]

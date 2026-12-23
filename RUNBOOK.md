@@ -1,7 +1,7 @@
 # kook_kook.zip daily runbook (for the scheduled Claude runs)
 
 Account: Instagram @kook_kook.zip — Korean slang explained in English. Owner approved fully automatic
-creation + posting for the topics in `content/schedule.json` (series D. 연애·은근한 표현 61–80).
+creation + posting for the topics in `content/schedule.json`. 12/23 user: after 063, go back to the ORIGINAL order (003 배가 아프다, 004 입이 싸다, 005 간이 배 밖으로 나왔다, 006 손이 참 크다), not the 연애 series; remaining D topics 064–080 are status "hold" with no date (do not build them). Old images in posts/003 are from the old pipeline: rebuild with the current pipeline. If today has no entry, report and stop.
 NUMBERING (user 12/20): the number shown on cards/reels ('SLANG.ZIP / NNN', 'next file → NNN.zip') is the
 publication order `post_no` in schedule.json (061→003, 062→004 …), not the topic number. Files/folders keep the topic
 number. The pipeline does this automatically via pipeline/numbering.py.
