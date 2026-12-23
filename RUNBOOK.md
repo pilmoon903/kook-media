@@ -38,8 +38,12 @@ cd /home/user/kook-media && bash pipeline/setup.sh        # must print SETUP_OK
    - `hero`: 8 strings of 1–3 space-separated emoji that illustrate each scene (big animated visual in the
      empty middle of the reel). `char`: recolour the mascot to match the topic, e.g.
      `dict(body=[r,g,b], stem=[r,g,b], speckle=bool, flesh=[r,g,b] or omit, seeds=bool)` (0–1 floats).
-     Optional `photo='NNN.jpg'` in content/ if a real image exists.
-   - Build: `python3 pipeline/build_card.py NNN` then LOOK at `/tmp/kook_card/NNN_overview.jpg` (Read tool).
+     Photo: if content/photos/NNN.jpg exists it is used automatically (credit from content/photos/credits.json).
+     If it does not exist, try to add one (real photo, see 'Card design v4'); otherwise build without photo.
+   - Build: `python3 pipeline/build_card.py NNN` then LOOK at `/tmp/kook_card/NNN_overview_post.jpg` and, when a photo
+     exists, `/tmp/kook_card/NNN_overview_alt.jpg` (Read tool). With a photo, TWO versions are built (owner request
+     12/23): posts/NNN/ = posted version, posts/NNN/alt/ = other photo position. Posted alternates by post number
+     (even = photo on slide 1, odd = photo on slide 2) so the weekly report can compare reach.
      Fix overflow/overlap (reduce *_px sizes) and rebuild until clean.
    - Also build the reel now so tomorrow only publishes: `python3 pipeline/build_reel.py NNN --preview`,
      look at `/tmp/kook_reel/NNN_preview.jpg`, fix, then `python3 pipeline/build_reel.py NNN`.
@@ -48,7 +52,8 @@ cd /home/user/kook-media && bash pipeline/setup.sh        # must print SETUP_OK
 4. Commit + push to `media` (`git -c push.negotiate=true push origin HEAD:media`; on rejection fetch
    `media` with --depth=20 and rebase). Verify `https://raw.githubusercontent.com/pilmoon903/kook-media/media/posts/NNN/slide-01.jpg` (or reels/NNN/reel.mp4) returns 200.
 5. If a Google Drive connector is available: in folder 'kook_kook 발행관리' (id 1po-0msmdMWS9aRzkTQPhXJibBemGnBfv)
-   create subfolder NNN (if missing) and upload the 8 slides + caption.txt (copy files under /home/user first;
+   create subfolder NNN (if missing) and upload the 8 slides + caption.txt, plus the alt/ slides named
+   alt-slide-0N.jpg when they exist (copy files under /home/user first; disableConversionToGoogleType=true;
    reel mp4 is too large for the connector — skip it).
 6. Report: topic, what was built, link to the files, anything uncertain.
 
@@ -69,4 +74,5 @@ developer account needs identity re-verification by the owner — report that, d
 
 ## Card design v4 (12/23)
 - pipeline/tpl.py = v4 (no cream, no STEP/mono labels, no boxes/shadows, no single-word highlight, no emoji bullets). Old template kept as pipeline/tpl_v3.py.
-- Photos: REAL photos only, never AI-generated. Use public-domain or CC images (Wikimedia Commons, NASA, gov sites) or the owner's own photos. Do not use YouTube frames or Google/Naver map captures (copyright/terms). Save as content/photos/NNN.jpg and set in content/NNN.py: photo='content/photos/NNN.jpg', photo_credit='Photo: <author> (<license>)', photo_at='literal' (slide 2) or 'cover' (slide 1). If no suitable free photo is found, leave photo out; the card works without it.
+- Photos: REAL photos only, never AI-generated. Use public-domain or CC images (Wikimedia Commons, NASA, gov sites) or the owner's own photos. Do not use YouTube frames or Google/Naver map captures (copyright/terms). Save as content/photos/NNN.jpg and set in content/NNN.py: or just put the file at content/photos/NNN.jpg and its credit in content/photos/credits.json (both versions are built automatically).
+- Photos are fetched from a browser (Wikimedia blocks this server with 429): Claude in Chrome tab on commons, show the image full-viewport, screenshot with save_to_disk. Photos for 003-006 are already in content/photos/. If no suitable free photo is found, leave photo out; the card works without it.
