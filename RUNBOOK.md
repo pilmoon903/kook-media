@@ -66,3 +66,7 @@ developer account needs identity re-verification by the owner — report that, d
 3. Reply in Korean, short: the table's key numbers (best post by sends-per-reach, reel avg watch time vs
    length, follower change) and ONE concrete adjustment for next week, following the 4-week plan in
    https://claude.ai/artifact/UKtsKrHZS24e3nUBGszKZv. Do not change the schedule or content rules yourself.
+
+## Card design v4 (12/23)
+- pipeline/tpl.py = v4 (no cream, no STEP/mono labels, no boxes/shadows, no single-word highlight, no emoji bullets). Old template kept as pipeline/tpl_v3.py.
+- Photos: REAL photos only, never AI-generated. Use public-domain or CC images (Wikimedia Commons, NASA, gov sites) or the owner's own photos. Do not use YouTube frames or Google/Naver map captures (copyright/terms). Save as content/photos/NNN.jpg and set in content/NNN.py: photo='content/photos/NNN.jpg', photo_credit='Photo: <author> (<license>)', photo_at='literal' (slide 2) or 'cover' (slide 1). If no suitable free photo is found, leave photo out; the card works without it.
