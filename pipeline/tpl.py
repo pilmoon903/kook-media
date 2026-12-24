@@ -18,7 +18,7 @@ body.yel{{background:{Y}}}
 .yel .zip:after{{background:repeating-linear-gradient(180deg,{Y} 0 10px,transparent 10px 20px)}}
 .wrap{{position:absolute;left:104px;right:72px;top:64px;bottom:60px;z-index:2}}
 .pg{{position:absolute;right:72px;top:52px;font-size:26px;color:{GRAY};z-index:4}}
-.ph .pg{{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}}
+.ph .pg{{color:#fff;background:rgba(0,0,0,.5);padding:2px 14px}}
 .disp{{font-family:Disp,'Noto Sans CJK KR',sans-serif;font-weight:400;letter-spacing:-1px}}
 .ko{{letter-spacing:-1px}}
 .rom{{color:{GRAY};letter-spacing:0;font-weight:400}}
@@ -73,7 +73,7 @@ def build(d, outdir):
         return f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head><body class="{cls}">
 <div class=zip></div>{top}<div class=pg>{n}/{T}</div><div class=wrap>{body}</div></body></html>"""
     def photo_top(h):
-        cr=f'<div style="position:absolute;right:16px;bottom:10px;font-size:20px;color:#fff;text-shadow:0 1px 4px #000">{credit}</div>' if credit else ''
+        cr=f'<div style="position:absolute;right:16px;bottom:10px;font-size:20px;color:#fff;background:rgba(0,0,0,.5);padding:2px 10px">{credit}</div>' if credit else ''
         return f'<div style="position:absolute;left:0;right:0;top:0;height:{h}px;background:url({photo}) center/cover;z-index:1">{cr}</div>'
     safe=d['safe']
     def cell(ic,lab,key):
