@@ -72,7 +72,11 @@ developer account needs identity re-verification by the owner — report that, d
    length, follower change) and ONE concrete adjustment for next week, following the 4-week plan in
    https://claude.ai/artifact/UKtsKrHZS24e3nUBGszKZv. Do not change the schedule or content rules yourself.
 
-## Card design v4 (12/23)
+## Card design (12/24: owner reverted to the ORIGINAL v3 design)
+- build_card.py uses pipeline/tpl_v3.py, ONE version, photo (if any) on slide 2. Do not switch back to v4 (pipeline/tpl.py) unless the owner asks.
+- CC BY / CC BY-SA photos need credit: add a last caption line 'Photo: <author> / Wikimedia Commons (<license>)' from content/photos/credits.json (CC0/public domain: optional).
+
+## (old) Card design v4 (12/23)
 - pipeline/tpl.py = v4 (no cream, no STEP/mono labels, no boxes/shadows, no single-word highlight, no emoji bullets). Old template kept as pipeline/tpl_v3.py.
 - Photos: REAL photos only, never AI-generated. Use public-domain or CC images (Wikimedia Commons, NASA, gov sites) or the owner's own photos. Do not use YouTube frames or Google/Naver map captures (copyright/terms). Save as content/photos/NNN.jpg and set in content/NNN.py: or just put the file at content/photos/NNN.jpg and its credit in content/photos/credits.json (both versions are built automatically).
 - Photos are fetched from a browser (Wikimedia blocks this server with 429): Claude in Chrome tab on commons, show the image full-viewport, screenshot with save_to_disk. Photos for 003-006 are already in content/photos/. If no suitable free photo is found, leave photo out; the card works without it.
