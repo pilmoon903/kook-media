@@ -10,3 +10,16 @@
 | 12/18 | 캐러셀 | [What does 라면 먹고 갈래? mean in Korean? 🍜 Ko](https://www.instagram.com/p/DhFs5sujt9e/) | 3 | 10 | 1 | 0 | 0 | 0 | 0.0% | - |
 | 12/19 | 릴스 | [Korean slang: 라면 먹고 갈래? = "want some ram](https://www.instagram.com/reel/DhIRtzfBu6v/) | 120 | 135 | 4 | 0 | 1 | 1 | 0.8% | 9.7 |
 
+## 2026-12-27 주간 리포트 (최근 7일)
+팔로워 3 · 게시물 13
+
+| 날짜 | 형식 | 게시물 | 도달 | 조회 | 좋아요 | 댓글 | 공유 | 저장 | 공유율 | 평균 시청(초) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 12/20 | 캐러셀 | [What does 썸 타다 mean in Korean? 💘 Korean ](https://www.instagram.com/p/DhK2f3sDD4W/) | 2 | 5 | 1 | 0 | 0 | 0 | 0.0% | - |
+| 12/21 | 릴스 | [Korean slang: 썸 타다 = "riding a some" 💘 W](https://www.instagram.com/reel/DhNbR3hBPzN/) | 90 | 114 | 2 | 0 | 0 | 0 | 0.0% | 3.4 |
+| 12/22 | 캐러셀 | [What does 어장 관리 mean in Korean? 🎣 Korean](https://www.instagram.com/p/DhQAGaVD9Sq/) | 2 | 3 | 1 | 0 | 0 | 0 | 0.0% | - |
+| 12/23 | 릴스 | [Korean slang: 어장 관리 = "managing a fish f](https://www.instagram.com/reel/DhSk1gep21Y/) | 28 | 33 | 1 | 0 | 0 | 0 | 0.0% | 2.5 |
+| 12/24 | 캐러셀 | [What does 배가 아프다 mean in Korean? 🤢 Korea](https://www.instagram.com/p/DhVJsv7la32/) | 2 | 4 | 1 | 0 | 0 | 0 | 0.0% | - |
+| 12/25 | 릴스 | [Korean slang: 배가 아프다 = "my stomach hurts](https://www.instagram.com/reel/DhXucbzHscl/) | 250 | 305 | 5 | 0 | 4 | 5 | 1.6% | 48.0 |
+| 12/26 | 캐러셀 | [What does 입이 싸다 mean in Korean? 🤐 Korean](https://www.instagram.com/p/DhaTSeOmq6-/) | 2 | 8 | 1 | 0 | 0 | 0 | 0.0% | - |
+
