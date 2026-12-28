@@ -68,7 +68,7 @@ def build(d, outdir):
     os.makedirs(outdir, exist_ok=True)
     N=d['no']; TOTAL=8
     def page(n, body, dark=False, bg=None):
-        bgd=f'<div style="position:fixed;inset:0;background:url({bg}) center/cover;opacity:.7;z-index:0"></div><style>.zip,.wrap{{z-index:1}}</style>' if bg else ''
+        bgd=f'<div style="position:fixed;inset:0;background:url({bg}) {d.get('photo_pos','center')}/cover;opacity:.7;z-index:0"></div><style>.zip,.wrap{{z-index:1}}</style>' if bg else ''
         return f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head><body class="{'dark' if dark else ''}">
 {bgd}<div class=zip></div><div class=wrap>
 <div class="top mono"><span></span><span>{n:02d}/{TOTAL:02d}</span></div>
@@ -103,7 +103,7 @@ def build(d, outdir):
       S.append(page(2,f'''
 <div style="margin-top:50px"><span class="tag mono">STEP 1 · LITERAL</span></div>
 <div style="margin-top:30px;display:flex;gap:12px">{blk}</div>
-<div style="position:absolute;left:0;right:0;bottom:120px">
+<div style="position:absolute;left:0;right:0;bottom:{d.get('cap_bottom',120)}px">
  <div class=mono style="display:inline-block;background:#141414;color:#FFC629;font-size:26px;padding:8px 16px;margin-bottom:14px">WORD FOR WORD</div>
  <div style="background:#FFC629;border:5px solid #141414;box-shadow:10px 10px 0 #141414;padding:30px 34px;font-size:{d.get('cap_px',64)}px;font-weight:900;letter-spacing:-2px;line-height:1.12">{d['lit_cap']}</div>
 </div>''', bg=d['photo']))

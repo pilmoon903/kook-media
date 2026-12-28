@@ -149,6 +149,7 @@ css=open(f'{P}/style.css.html').read().replace('</style>','''
 .hg{display:flex;gap:4cqh;align-items:center}
 .hg span{display:inline-block;font-family:'Noto Color Emoji';font-size:min(62cqh,26cqw);line-height:1;opacity:0}
 .hp{max-width:100%;max-height:100%;border:5px solid #141414;box-shadow:12px 12px 0 #FFC629;object-fit:cover;opacity:0}
+'''+f".ex .ko{{font-size:{D.get('ex_px',54)}px}}.wb b{{font-size:{D.get('wb_px',64)}px}}"+'''
 </style>''')
 js=open(f'{P}/engine.js.html').read().replace('const TL=__TL__;','const TL='+json.dumps(tl)+';')
 js=js.replace("// line + pose","""S.querySelectorAll('.hg span').forEach(el=>{const j=+el.dataset.k;const at=0.35+0.25*j;const x=(t-at)/0.4;
