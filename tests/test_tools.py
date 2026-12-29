@@ -134,6 +134,9 @@ class T(unittest.TestCase):
         self.sched(entry("101", "reel", DAY)); b = open(sched.PATH).read()
         self.assertIn("WOULD_PUBLISH", self.run_("today", "--dry")); self.assertEqual(open(sched.PATH).read(), b)
         self.assertTrue(all(m == "GET" for m, *_ in self.ig.posts))
+    def test_dry_date_is_a_kst_day(self):
+        self.sched(entry("101", "reel", DAY), entry("102", "reel", "2027-01-06")); Clock.now_ = NOW - dt.timedelta(days=5)
+        self.assertIn(f"WOULD_PUBLISH {DAY} 101", self.run_("today", "--dry", "--date", DAY)); self.assertEqual(self.ig.n_publish(), 0)
     def test_media_not_pushed(self):
         self.sched(entry("101", "reel", DAY)); real = self.ig.__call__
         with mock.patch.object(igapi, "BRANCH", "x"), mock.patch.object(publish, "BRANCH", "media/nope"): self.assertIn("not reachable", self.run_("today"))

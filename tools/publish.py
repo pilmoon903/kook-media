@@ -162,7 +162,7 @@ def today(dry=False, date=None):
     now = dt.datetime.now(dt.timezone.utc)
     if date:
         if not dry: raise SystemExit("--date is only allowed with --dry")
-        now = dt.datetime.fromisoformat(date + "T21:07:00+09:00")
+        now = dt.datetime.fromisoformat(date + "T21:07:00+09:00").astimezone(dt.timezone.utc)
     day = (now + dt.timedelta(hours=9)).date().isoformat()
     s = sched.load(); media = recent(); sync(s, media, dry)
     done = [x for x in s if x["date"] == day and x["status"] == "published"]
