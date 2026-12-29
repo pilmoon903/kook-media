@@ -285,7 +285,12 @@
   "risk": "낮음",
   "status": "built",
   "post_no": "012",
-  "arm": "A"
+  "arm": "A",
+  "review": {
+   "result": "pass",
+   "date": "2026-12-30",
+   "sha": "6b73c1983b10a518"
+  }
  },
  {
   "date": "2027-01-05",
