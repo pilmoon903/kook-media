@@ -73,7 +73,7 @@ class T(unittest.TestCase):
     def setUp(self):
         for d in ("reels", "posts", "content", "ops"): shutil.rmtree(os.path.join(TMP, d), ignore_errors=True)
         os.makedirs(os.path.join(TMP, "content")); self.ig = IG(); Clock.now_ = NOW
-        fake = mock.Mock(wraps=dt); fake.datetime = Clock
+        fake = mock.Mock(wraps=dt); fake.datetime = Clock; fake.timezone = dt.timezone
         for t, a, v in ((igapi, "_open", self.ig), (publish.time, "sleep", lambda s: None), (publish, "dt", fake)):
             p = mock.patch.object(t, a, v); p.start(); self.addCleanup(p.stop)
     def run_(self, *a, mod=publish):
