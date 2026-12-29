@@ -1,147 +1,221 @@
 #!/usr/bin/env python3
-"""kook_kook.zip Instagram publisher (Instagram API with Facebook Login, graph.facebook.com).
+"""kook_kook.zip Instagram publisher.
+  python3 tools/publish.py check                     # token + account check, no posting
+  python3 tools/publish.py today                     # publish today's entry (KST); safe to run again
+  python3 tools/publish.py today --dry [--date YYYY-MM-DD]  # whole flow, read-only
+  python3 tools/publish.py sync                      # mark entries that are already live as published
+  python3 tools/publish.py reel|post NNN --check     # create the container only, never publish
+  python3 tools/publish.py reel|post NNN [--dry]     # one entry, with the same guards as `today`
+First word printed: PUBLISHED / ALREADY / TOO_SOON / NOTHING_READY / PAUSED / WOULD_PUBLISH; errors exit 1.
+State is saved right after each publish. Instagram itself is the source of truth for "already posted"."""
+import datetime as dt, json, os, sys, time, unicodedata, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import igapi, sched
+from igapi import ApiError, call, ig_user_id, redact, BRANCH, REPO, ROOT
 
-usage:
-  python3 tools/publish.py check           # token + IG account check, no posting
-  python3 tools/publish.py post 003         # publish posts/003 as a carousel
-  python3 tools/publish.py post 003 --dry   # build URLs/caption only
-  python3 tools/publish.py reel 002         # publish reels/002/reel.mp4 as a Reel
-  python3 tools/publish.py today [--dry]     # publish what content/schedule.json lists for today (KST)
-  python3 tools/publish.py reel 002 --check # create container only, wait until FINISHED, do not publish
-env: IG_ACCESS_TOKEN (required), IG_USER_ID (optional, auto-discovered), MEDIA_BRANCH (default: media)
-"""
-import json, os, sys, time, urllib.parse, urllib.request, urllib.error
-
-API = "https://graph.facebook.com/v23.0"
-REPO = "pilmoon903/kook-media"
-BRANCH = os.environ.get("MEDIA_BRANCH", "media")
-HANDLE = "kook_kook.zip"
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-
-def call(method, path, **params):
-    params["access_token"] = os.environ["IG_ACCESS_TOKEN"]
-    data = urllib.parse.urlencode(params).encode()
-    url = f"{API}/{path}"
-    if method == "GET":
-        req = urllib.request.Request(url + "?" + data.decode())
-    else:
-        req = urllib.request.Request(url, data=data, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        body = e.read().decode(errors="replace")
-        raise SystemExit(f"API error {e.code} on {method} {path}: {body}")
+GAP_HOURS = 12
+PULL_FROM = "2027-01-01"   # entries before this belong to the old schedule and are never swapped
+IG_TYPE = {"reel": "REELS", "carousel": "FEED"}
 
 
-def ig_user_id():
-    return os.environ.get("IG_USER_ID", "17841423400224093")  # kook_kook.zip
-    # 1) pages the token can see
-    try:
-        pages = call("GET", "me/accounts", fields="name,instagram_business_account{id,username}")
-        for p in pages.get("data", []):
-            ig = p.get("instagram_business_account")
-            if ig and ig.get("username") == HANDLE:
-                return ig["id"]
-    except SystemExit as e:
-        print("me/accounts:", e)
-    # 2) business-owned IG accounts
-    for biz in ("1029599116216089",):
-        for edge in ("owned_instagram_accounts", "instagram_accounts"):
-            try:
-                r = call("GET", f"{biz}/{edge}", fields="id,username")
-                for a in r.get("data", []):
-                    if a.get("username") == HANDLE:
-                        return a["id"]
-                    print(f"{edge}:", a)
-            except SystemExit as e:
-                print(f"{biz}/{edge}:", e)
-    raise SystemExit("IG user id not found; set IG_USER_ID")
+def first_line(t):
+    for l in (t or "").splitlines():
+        if l.strip(): return " ".join(unicodedata.normalize("NFC", l).split())
+    return ""
 
 
-def wait_ready(cid, tries=60):
+def ts(m): return dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+
+
+def recent(limit=50):
+    r = call("GET", f"{ig_user_id()}/media", fields="id,media_product_type,timestamp,caption,permalink", limit=limit)
+    if "data" not in r: raise ApiError(f"unexpected media list: {list(r)}")
+    return r["data"]
+
+
+def caption_of(x):
+    p = sched.files(x)[0]
+    if not os.path.exists(p): return ""
+    with open(p, encoding="utf-8") as f: return f.read().strip()
+
+
+def live_copy(x, media):
+    want = first_line(caption_of(x))
+    if not want: return None
+    return next((m for m in media if m.get("media_product_type") == IG_TYPE[x["type"]]
+                 and first_line(m.get("caption")) == want), None)
+
+
+def mark(s, x, m):
+    x["status"] = "published"; x["media_id"] = m["id"]
+    if m.get("permalink"): x["permalink"] = m["permalink"]
+    if m.get("timestamp"): x["published_at"] = m["timestamp"]
+    sched.save(s)
+
+
+def sync(s, media, dry=False):
+    """Entries already live on Instagram become published (also fills missing ids/links)."""
+    n = 0
+    for x in s:
+        if not x["date"] or x.get("media_id"): continue
+        m = live_copy(x, media)
+        if m:
+            n += 1; print("ON_INSTAGRAM", x["no"], x["type"], m.get("permalink", ""))
+            if not dry: mark(s, x, m)
+    return n
+
+
+def urls(x):
+    d = "reels" if x["type"] == "reel" else "posts"
+    return [(f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{d}/{x['no']}/{os.path.basename(p)}", p)
+            for p in sched.files(x)[1]]
+
+
+def preflight(x):
+    """The public URL must serve exactly the reviewed file (not pushed / stale cache otherwise)."""
+    for u, p in urls(x):
+        try:
+            with igapi._open(urllib.request.Request(u, method="HEAD")) as r: size = int(r.headers.get("Content-Length") or -1)
+        except OSError as e: raise ApiError(f"media URL not reachable {u}: {e}") from None
+        if size != os.path.getsize(p): raise ApiError(f"media URL differs from local file: {u}")
+    n = len(urls(x))
+    if x["type"] == "carousel" and not 2 <= n <= 10: raise ApiError(f"carousel has {n} images")
+
+
+def wait_ready(cid, tries=72):
     for _ in range(tries):
         s = call("GET", cid, fields="status_code,status")
-        if s.get("status_code") == "FINISHED":
-            return
-        if s.get("status_code") in ("ERROR", "EXPIRED"):
-            raise SystemExit(f"container {cid} failed: {s}")
+        if s.get("status_code") == "FINISHED": return
+        if s.get("status_code") in ("ERROR", "EXPIRED"): raise ApiError(f"container {cid} failed: {s}")
         time.sleep(5)
-    raise SystemExit(f"container {cid} not ready")
+    raise ApiError(f"container {cid} not ready")
 
 
-def post(no, dry=False):
-    d = os.path.join(ROOT, "posts", no)
-    imgs = sorted(f for f in os.listdir(d) if f.endswith(".jpg"))
-    caption = open(os.path.join(d, "caption.txt"), encoding="utf-8").read().strip()
-    urls = [f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/posts/{no}/{f}" for f in imgs]
-    print(len(urls), "images;", len(caption), "caption chars")
+def container(x):
+    uid = ig_user_id(); cap = caption_of(x)
+    if x["type"] == "reel":
+        c = call("POST", f"{uid}/media", media_type="REELS", video_url=urls(x)[0][0], caption=cap,
+                 share_to_feed="true", thumb_offset="1000", audio_name="kook kook lofi",
+                 is_ai_generated="true")   # the narration voice is synthetic
+    else:
+        kids = [call("POST", f"{uid}/media", image_url=u, is_carousel_item="true")["id"] for u, _ in urls(x)]
+        for k in kids: wait_ready(k)
+        c = call("POST", f"{uid}/media", media_type="CAROUSEL", children=",".join(kids), caption=cap)
+    wait_ready(c["id"]); return c["id"]
+
+
+def blocked_by_recent(media, now):
+    """At most one post per KST day and none within GAP_HOURS of the last one."""
+    if not media: return ""
+    last = max(map(ts, media)); kst = dt.timedelta(hours=9)
+    if now - last < dt.timedelta(hours=GAP_HOURS): return f"last post {(now - last).total_seconds() / 3600:.1f}h ago"
+    if (last + kst).date() >= (now + kst).date(): return "already posted this KST day"
+    return ""
+
+
+def publish_entry(s, x, now):
+    preflight(x)
+    cid = container(x)
+    # Containers take minutes. Look again in case another run posted meanwhile.
+    media = recent(); m = live_copy(x, media)
+    if m: mark(s, x, m); print("ALREADY", x["no"], x["type"], m.get("permalink", "")); return
+    why = blocked_by_recent(media, now)
+    if why: print("TOO_SOON", why); return
+    try:
+        pid = call("POST", f"{ig_user_id()}/media_publish", creation_id=cid)["id"]
+    except (ApiError, KeyError) as e:   # it may still have gone out: ask Instagram, never re-send
+        for _ in range(4):
+            time.sleep(15)
+            m = live_copy(x, recent())
+            if m: mark(s, x, m); print("PUBLISHED", m.get("permalink", ""), "(confirmed after error)"); return
+        raise ApiError(f"publish failed and the post is not on Instagram: {e}", getattr(e, "code", None)) from None
+    mark(s, x, {"id": pid})             # saved before anything else can fail
+    try: mark(s, x, {"id": pid, **call("GET", pid, fields="permalink,timestamp")})
+    except ApiError as e: print("note: permalink lookup failed:", e)
+    print("PUBLISHED", x["no"], x["type"], x.get("permalink", pid))
+
+
+def choose(s, today):
+    """Today's entry if ready, else the next ready one pulled forward. Returns (entry, move)."""
+    mine = [x for x in s if x["date"] == today and x["status"] != "published"]
+    for x in mine:
+        why = sched.not_ready(x)
+        if not why: return x, None
+        print("NOT_READY", x["no"], x["type"], why)
+    if today < PULL_FROM: return None, None
+    c = sorted((x for x in s if x["date"] >= PULL_FROM and x["date"] != today and not sched.not_ready(x)),
+               key=lambda x: x["date"])
+    if not c: return None, None
+    x = c[0]
+    def move():
+        old = x["date"]; x["date"] = today
+        for i, y in enumerate(mine):
+            if i == 0 and old > today: y["date"] = old
+            else:
+                last = max(z["date"] for z in s if z["date"])
+                y["date"] = (dt.date.fromisoformat(last) + dt.timedelta(days=1)).isoformat()
+    return x, move
+
+
+def today(dry=False, date=None):
+    if os.path.exists(igapi.PAUSE): print("PAUSED", open(igapi.PAUSE, encoding="utf-8").read().strip()); return
+    now = dt.datetime.now(dt.timezone.utc)
+    if date:
+        if not dry: raise SystemExit("--date is only allowed with --dry")
+        now = dt.datetime.fromisoformat(date + "T21:07:00+09:00")
+    day = (now + dt.timedelta(hours=9)).date().isoformat()
+    s = sched.load(); media = recent(); sync(s, media, dry)
+    done = [x for x in s if x["date"] == day and x["status"] == "published"]
+    if done: print("ALREADY", *[f"{x['no']} {x['type']} {x.get('permalink', '')}" for x in done]); return
+    why = blocked_by_recent(media, now)
+    if why: print("TOO_SOON", why); return
+    x, move = choose(s, day)
+    if not x:
+        # still an error when something was planned, so nobody mistakes it for a quiet day
+        if any(e["date"] == day for e in s): raise SystemExit(f"NOT_BUILT {day}: nothing ready to publish")
+        print("NOTHING_READY", day); return
     if dry:
-        print("\n".join(urls)); return
-    uid = ig_user_id()
-    kids = []
-    for u in urls:
-        c = call("POST", f"{uid}/media", image_url=u, is_carousel_item="true")
-        kids.append(c["id"])
-    for k in kids:
-        wait_ready(k)
-    car = call("POST", f"{uid}/media", media_type="CAROUSEL", children=",".join(kids), caption=caption)
-    wait_ready(car["id"])
-    pub = call("POST", f"{uid}/media_publish", creation_id=car["id"])
-    info = call("GET", pub["id"], fields="permalink,timestamp")
-    print("PUBLISHED", json.dumps(info))
+        preflight(x)
+        print("WOULD_PUBLISH", day, x["no"], x["type"], x["post_no"], x["ko"], "(pulled forward from %s)" % x["date"] if move else "")
+        print(first_line(caption_of(x))); print("\n".join(u for u, _ in urls(x))); return
+    if move:
+        print("PULLED_FORWARD", x["no"], x["type"], "from", x["date"])
+        publish_entry(s, x, now)
+        if x["status"] == "published": move(); sched.save(s)
+    else: publish_entry(s, x, now)
 
 
-def today(dry=False):
-    """Publish whatever content/schedule.json lists for today's KST date (status must be 'built')."""
-    import datetime as dt
-    sched_p = os.path.join(ROOT, "content", "schedule.json")
-    sched = json.load(open(sched_p, encoding="utf-8"))
-    kst = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date().isoformat()
-    items = [x for x in sched if x["date"] == kst]
-    if not items:
-        print("NOTHING_TODAY", kst); return
-    for x in items:
-        if x["status"] == "published":
-            print("ALREADY", x); continue
-        if x["status"] != "built":
-            raise SystemExit(f"NOT_BUILT {x}")
-        if dry:
-            print("WOULD_PUBLISH", x); continue
-        reel(x["no"]) if x["type"] == "reel" else post(x["no"])
-        x["status"] = "published"
-    json.dump(sched, open(sched_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+def one(no, typ, dry, check):
+    s = sched.load(); x = sched.find(s, no, typ)
+    if check:
+        preflight(x); print("container ready", container(x), "(not published)"); return
+    if os.path.exists(igapi.PAUSE): print("PAUSED"); return
+    now = dt.datetime.now(dt.timezone.utc); media = recent(); m = live_copy(x, media)
+    if m:
+        if not dry: mark(s, x, m)
+        print("ALREADY", m.get("permalink", "")); return
+    why = blocked_by_recent(media, now) or sched.not_ready(x)
+    if why: raise SystemExit(f"REFUSED {why}")
+    if dry: preflight(x); print("WOULD_PUBLISH", no, typ)
+    else: publish_entry(s, x, now)
 
 
-def reel(no, check_only=False):
-    d = os.path.join(ROOT, "reels", no)
-    caption = open(os.path.join(d, "caption.txt"), encoding="utf-8").read().strip()
-    url = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/reels/{no}/reel.mp4"
-    uid = ig_user_id()
-    c = call("POST", f"{uid}/media", media_type="REELS", video_url=url, caption=caption,
-             share_to_feed="true", thumb_offset="1000", audio_name="kook kook lofi")
-    wait_ready(c["id"])
-    print("container ready", c["id"])
-    if check_only:
-        return
-    pub = call("POST", f"{uid}/media_publish", creation_id=c["id"])
-    info = call("GET", pub["id"], fields="permalink,timestamp")
-    print("PUBLISHED", json.dumps(info))
+def main(a):
+    if not os.environ.get("IG_ACCESS_TOKEN"): raise SystemExit("IG_ACCESS_TOKEN is not set")
+    cmd, dry = (a[0] if a else "check"), "--dry" in a
+    try:
+        if cmd == "check":
+            u = call("GET", ig_user_id(), fields="id,username,media_count,followers_count")
+            if u.get("username") != igapi.HANDLE: raise SystemExit("wrong account")
+            print("OK", u, call("GET", f"{ig_user_id()}/content_publishing_limit", fields="quota_usage")["data"])
+        elif cmd == "today": today(dry, a[a.index("--date") + 1] if "--date" in a else None)
+        elif cmd == "sync": print("synced", sync(sched.load(), recent(), dry))
+        elif cmd in ("reel", "post"): one(a[1], "reel" if cmd == "reel" else "carousel", dry, "--check" in a)
+        else: raise SystemExit(__doc__)
+    except ApiError as e:
+        if e.needs_pause and not dry and cmd != "check": igapi.write_pause(str(e))
+        raise SystemExit("ERROR " + redact(e))
 
 
 if __name__ == "__main__":
-    if not os.environ.get("IG_ACCESS_TOKEN"):
-        raise SystemExit("IG_ACCESS_TOKEN is not set")
-    cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
-    if cmd == "check":
-        print("me:", call("GET", "me", fields="id,name"))
-        uid = ig_user_id()
-        print("ig:", call("GET", uid, fields="id,username,media_count"))
-        print("limit:", call("GET", f"{uid}/content_publishing_limit", fields="quota_usage,config"))
-    elif cmd == "post":
-        post(sys.argv[2], dry="--dry" in sys.argv)
-    elif cmd == "today":
-        today(dry="--dry" in sys.argv)
-    elif cmd == "reel":
-        reel(sys.argv[2], check_only="--check" in sys.argv)
+    main(sys.argv[1:])
