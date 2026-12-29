@@ -170,7 +170,7 @@ for f in os.listdir(W):
 if '--preview' in sys.argv:
     ts=[round(tl[i]['start']+tl[i]['dur']*0.85,2) for i in range(8)]
     subprocess.run(['node',f'{P}/shoot.js',','.join(map(str,ts)),str(T)],cwd=W,check=True)
-    ims=[Image.open(f'{W}/snap_{t}.jpg').resize((270,480)) for t in ts]
+    ims=[Image.open(f'{W}/snap_{t:g}.jpg').resize((270,480)) for t in ts]
     M=Image.new('RGB',(4*270,2*480),'white'); [M.paste(im,((i%4)*270,(i//4)*480)) for i,im in enumerate(ims)]
     M.save(f'/tmp/kook_reel/{N}_preview.jpg',quality=80); print('preview',f'/tmp/kook_reel/{N}_preview.jpg'); sys.exit()
 subprocess.run(['rm','-rf',f'{W}/fr']); subprocess.run(['node',f'{P}/shoot.js','',str(T)],cwd=W,check=True)

@@ -227,7 +227,7 @@
   "literal": "Your ears are thin",
   "meaning_ko": "남의 말에 잘 넘어간다",
   "risk": "낮음",
-  "status": "todo",
+  "status": "built",
   "post_no": "010",
   "arm": "A"
  },
@@ -241,7 +241,7 @@
   "literal": "Drinking the kimchi broth first",
   "meaning_ko": "일이 되기도 전에 기대한다",
   "risk": "낮음",
-  "status": "todo",
+  "status": "built",
   "post_no": "011",
   "arm": "B"
  },
@@ -255,7 +255,7 @@
   "literal": "Your ears are thin",
   "meaning_ko": "남의 말에 잘 넘어간다",
   "risk": "낮음",
-  "status": "todo",
+  "status": "built",
   "post_no": "010"
  },
  {
@@ -296,7 +296,7 @@
   "literal": "Drinking the kimchi broth first",
   "meaning_ko": "일이 되기도 전에 기대한다",
   "risk": "낮음",
-  "status": "todo",
+  "status": "built",
   "post_no": "011"
  },
  {

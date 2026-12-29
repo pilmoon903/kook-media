@@ -94,6 +94,9 @@ if __name__ == "__main__":
         s = load(); x = find(s, a[1], a[2]); d = digest(x)
         if x["status"] == "published": raise SystemExit("already published")
         if not d: raise SystemExit("files missing; build first")
+        src = os.path.join(ROOT, "content", x["no"] + ".py")
+        if a[0] == "built" and os.path.exists(src) and os.path.getmtime(src) > min(map(os.path.getmtime, files(x)[1])):
+            raise SystemExit("content/%s.py is newer than the built files; rebuild first" % x["no"])
         if a[0] == "built": x["status"] = "built"; x.pop("review", None)
         elif x["status"] != "built": raise SystemExit("not built")
         else: x["review"] = {"result": "pass", "date": kst_now().date().isoformat(), "sha": d}
