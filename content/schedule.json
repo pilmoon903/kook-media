@@ -229,7 +229,12 @@
   "risk": "낮음",
   "status": "built",
   "post_no": "010",
-  "arm": "A"
+  "arm": "A",
+  "review": {
+   "result": "pass",
+   "date": "2026-12-30",
+   "sha": "890e7b10bbe71c91"
+  }
  },
  {
   "date": "2027-01-02",
@@ -243,7 +248,12 @@
   "risk": "낮음",
   "status": "built",
   "post_no": "011",
-  "arm": "B"
+  "arm": "B",
+  "review": {
+   "result": "pass",
+   "date": "2026-12-30",
+   "sha": "1b80644009dad363"
+  }
  },
  {
   "date": "2027-01-03",
@@ -256,7 +266,12 @@
   "meaning_ko": "남의 말에 잘 넘어간다",
   "risk": "낮음",
   "status": "built",
-  "post_no": "010"
+  "post_no": "010",
+  "review": {
+   "result": "pass",
+   "date": "2026-12-30",
+   "sha": "33e92cb730d4f0cc"
+  }
  },
  {
   "date": "2027-01-04",
@@ -297,7 +312,12 @@
   "meaning_ko": "일이 되기도 전에 기대한다",
   "risk": "낮음",
   "status": "built",
-  "post_no": "011"
+  "post_no": "011",
+  "review": {
+   "result": "pass",
+   "date": "2026-12-30",
+   "sha": "acffae06e55254f8"
+  }
  },
  {
   "date": "2027-01-07",
