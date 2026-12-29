@@ -31,7 +31,8 @@ cd <media checkout> && bash pipeline/setup.sh        # must print SETUP_OK (need
    d. `python3 tools/sched.py built NNN reel|carousel`
    e. `reviewer` gets only: number, type, fact note path. First line PASS → `python3 tools/sched.py approve NNN type`.
       FAIL → fix once (writer or producer), rebuild, `built` again, review again. Second FAIL → drop the topic
-      (`status: "dropped"`, `date: ""`), log it in `ops/DECISIONS.md`, put another topic on that date.
+      (`status: "dropped"`, `date: ""`), log it in `ops/DECISIONS.md`, put a spare topic of the same `arm` on that date
+      (spares are marked in `ops/backlog.json`).
    Any file change after approval voids it: `publish.py` compares a hash.
 3. Commit + push to `media`. Then `python3 tools/publish.py today --dry --date <next date>` must print WOULD_PUBLISH
    (it checks that the public URLs serve exactly the approved files; raw URLs may lag 5 minutes after a rebuild).
@@ -107,7 +108,8 @@ before and after containers are built, approval hash, public URL = local file, A
    `python3 tools/reply.py post /tmp/kook_drafts.json --dry`, then without `--dry`.
    `FACT_CHECK` notes → `researcher`; if we were wrong, reply admitting it and add a line to `ops/LESSONS.md`.
    Commit `ops/replied.json` (ids only). Never commit comment text or names.
-4. Update STATE, commit, push.
+4. `python3 tools/insights.py --json` (keeps the 72 h reading close to 72 h).
+5. Update STATE, commit, push.
 
 ## Card design (12/24: owner reverted to the ORIGINAL v3 design)
 - build_card.py uses pipeline/tpl_v3.py, ONE version, photo (if any) on slide 2. Do not switch back to v4 (pipeline/tpl.py) unless the owner asks.

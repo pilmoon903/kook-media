@@ -2,6 +2,7 @@
 """Insights for @kook_kook.zip.
   python3 tools/insights.py [days=7]        # markdown table, appended to reports/insights.md
   python3 tools/insights.py [days] --print  # same, without writing anything
+  python3 tools/insights.py --json          # daily: refresh reports/metrics.json only
 Also refreshes reports/metrics.json: latest numbers per post plus `at72h`, the first reading taken 72 h or
 more after posting. Compare posts on settled ones (72 h) only; ratios of posts under 100 reach are a hint."""
 import datetime as dt, json, os, statistics as st, subprocess, sys
@@ -47,7 +48,7 @@ def collect(now):
     return posts
 
 
-def main(days=7, write=True):
+def main(days=7, write=True, table=True):
     now = dt.datetime.now(dt.timezone.utc); day = (now + KST).strftime("%Y-%m-%d")
     a = call("GET", ig_user_id(), fields="followers_count,media_count"); posts = collect(now)
     f = lambda x, s="": "-" if x is None else f"{x}{s}"
@@ -61,16 +62,18 @@ def main(days=7, write=True):
                    + f" | {f(r['share_pct'], '%')} | {f(r['save_pct'], '%')} | {f(r.get('watch_s'))} | {f(r.get('watch_pct'), '%')} | {'O' if r['age_h'] >= 72 else '이전'} |")
     done = [r for r in posts.values() if r["type"] == "reel" and r["age_h"] >= 72]
     if done: out += ["", f"72시간 지난 릴스 {len(done)}편 도달 중앙값 {st.median(r['reach'] for r in done):g}"]
-    text = "\n".join(out) + "\n"; print(text)
+    text = "\n".join(out) + "\n"
+    if table: print(text)
     if not write: return
     os.makedirs(os.path.dirname(JS), exist_ok=True)
     hist = json.load(open(JS, encoding="utf-8")).get("followers", {}) if os.path.exists(JS) else {}
     hist[day] = a["followers_count"]
     json.dump(dict(updated=day, followers=hist, posts=posts), open(JS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if not table: print("METRICS_SAVED", len(posts), "posts, followers", a["followers_count"]); return
     with open(os.path.join(ROOT, "reports", "insights.md"), "a", encoding="utf-8") as fo: fo.write(text + "\n")
 
 
 if __name__ == "__main__":
     d = [x for x in sys.argv[1:] if x.isdigit()]
-    try: main(int(d[0]) if d else 7, "--print" not in sys.argv)
+    try: main(int(d[0]) if d else 7, "--print" not in sys.argv, "--json" not in sys.argv)
     except ApiError as e: raise SystemExit("ERROR " + redact(e))
