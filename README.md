@@ -1,8 +1,7 @@
-# kook-media
+# kook-media (branch `media`)
 
-Public image host + publisher for Instagram @kook_kook.zip.
+Content, code and records of Instagram @kook_kook.zip. Company rules are on branch `main`.
 
-- `posts/NNN/` — carousel JPEGs (1080x1350) + `caption.txt`
-- `queue.json` — publish schedule (KST)
-- `tools/publish.py check | post NNN [--dry]` — needs env `IG_ACCESS_TOKEN`
-- Images are served from the `media` branch via raw.githubusercontent.com.
+- `RUNBOOK.md` procedures, `ops/STATE.md` where things stand, `content/schedule.json` calendar
+- `content/NNN.py` scripts, `posts/NNN/` cards, `reels/NNN/` reels (served to Instagram through raw.githubusercontent.com)
+- `pipeline/` builders, `tools/` publishing, replies, numbers, `tests/test_tools.py`

@@ -4,12 +4,14 @@
 #          Konkuk Univ. Korean course page (sportsms.konkuk.ac.kr/bbs/kli-eng/4263/1141602/artclView.do): shameless, impudent, negative tone;
 #          Merriam-Webster + Oxford Learner's 'thick-skinned': the English word is about criticism, not shame;
 #          ctext.org/book-of-poetry/qiao-yan: a "thick face" line in the Book of Songs. No proven link to the Korean phrase.
+#          NIKL '고사 성어를 찾아서' (korean.go.kr/nkview/nknews/200204/45_5.html; search summary only): meaning of 얼굴에 철판을 깔다.
+#          "Just as harsh about other people" = our language judgment.
 #          Who-can-say-it ratings = our language judgment. Example sentences are our own. Origin not found.
 R=lambda t,s=26:f'<span class=rom style="font-size:{s}px">[{t}]</span>'
 D=dict(
  ko='얼굴이 두껍다', ko_html='얼굴이 두껍다', title_px=128, ex_px=44, rom='eol-gu-ri du-kkeop-da', lit_px=80,
  lit_cover='"Your face is <span class=hl>thick.</span>"',
- words=[('얼굴','eol-gul','face'),('이','i','(subject&nbsp;marker)'),('두껍다','du-kkeop-da','to be thick')],
+ words=[('얼굴','eol-gul','face'),('이','i','(particle)'),('두껍다','du-kkeop-da','to be thick')],
  lit2_px=108, lit_big='"Your face<br>is thick."',
  lit_cap='"Your face is thick."',
  lit_joke='Embarrassment knocks.<br>Nobody\'s <span class=hl style="font-weight:800">home</span>.',
@@ -71,7 +73,7 @@ Careful: it's not "thick-skinned." That one can be a compliment. This one means 
 When did having no shame actually work out for you? 👇
 📩 Send this to the friend who asks for a discount everywhere.
 
-#learnkorean #koreanslang #koreanphrases #koreanidioms #kpop''',
+#learnkorean #koreanslang #koreanphrases #koreanidioms #koreanculture''',
  hero=['😐 ❓','🚪 🤷','🍟 😋','💸 😏','🛡️ 🙅','✅ ❌','📜 😐','💌 👛'],
  char=dict(body=[0.52,0.48,0.78], stem=[0.28,0.52,0.25], speckle=False),
 )

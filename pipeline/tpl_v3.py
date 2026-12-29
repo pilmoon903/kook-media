@@ -163,7 +163,7 @@ def build(d, outdir):
 <div style="font-size:38px;margin-top:10px;font-weight:500">= {d['short']}</div>
 <div style="margin-top:44px;border:5px solid #141414;background:#fff;padding:26px 30px;font-size:38px;line-height:1.4;font-weight:700">👉 <b>Follow</b> for more Korean<br>Netflix won't teach you.</div>
 <div style="margin-top:30px"><span class=pill>📩 Send this to someone who'd love to say it</span></div>
-<div class=mono style="margin-top:46px;font-size:28px;color:#444">next file → {int(d.get('disp',N))+1:03d}.zip</div>'''))
+<div class=mono style="margin-top:46px;font-size:28px;color:#444">more files on the profile</div>'''))
     tmp=f"/tmp/kook_html/{N}"; os.makedirs(tmp,exist_ok=True)
     for i,h in enumerate(S,1):
         h=rubify(h)

@@ -10,6 +10,7 @@ window.render=function(T){
  const sc=TL[si],t=T-sc.start;
  document.querySelectorAll('.scene').forEach((s,i)=>s.style.display=i==si?'flex':'none');
  document.getElementById('bg').style.background=si==6?'#141414':'#F1EBE4';
+ P.classList.toggle('dk',si==6);
  document.getElementById('pg').textContent=String(si+1).padStart(2,'0')+'/08';
  document.querySelectorAll('#prog i').forEach((b,i)=>b.style.width=(i<si?100:i>si?0:Math.min(100,t/sc.dur*100))+'%');
  const S=document.getElementById('s'+si);

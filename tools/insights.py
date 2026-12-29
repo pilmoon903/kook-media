@@ -31,7 +31,12 @@ def collect(now):
     for m in call("GET", f"{ig_user_id()}/media", fields="id,media_product_type,timestamp,caption,permalink", limit=100)["data"]:
         ts = dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z"); reel = m["media_product_type"] == "REELS"
         met = "reach,views,likes,comments,shares,saved" + (",ig_reels_avg_watch_time" if reel else ",follows,profile_visits")
-        v = {i["name"]: i["values"][0]["value"] for i in call("GET", f"{m['id']}/insights", metric=met)["data"]}
+        try: v = {i["name"]: i["values"][0]["value"] for i in call("GET", f"{m['id']}/insights", metric=met)["data"]}
+        except ApiError as e:   # one post without numbers must not cost the others theirs
+            if e.pause_kind: raise
+            print("NO_INSIGHTS", m["permalink"], redact(e)[:160])
+            if m["id"] in old: posts[m["id"]] = old[m["id"]]
+            continue
         x = by.get(m["id"], {})
         r = dict(no=x.get("no"), ko=x.get("ko"), arm=x.get("arm"), type="reel" if reel else "carousel",
                  posted=(ts + KST).strftime("%Y-%m-%d %H:%M"), age_h=round((now - ts).total_seconds() / 3600),
@@ -39,13 +44,15 @@ def collect(now):
         if reel:
             r["watch_s"] = round(r.pop("ig_reels_avg_watch_time", 0) / 1000, 1)
             r["len_s"] = reel_len(r["no"]) or (old.get(m["id"]) or {}).get("len_s")
+            try: r["skip_pct"] = round(call("GET", f"{m['id']}/insights", metric="reels_skip_rate")["data"][0]["values"][0]["value"], 1)
+            except (ApiError, LookupError, TypeError): r["skip_pct"] = None   # share of plays left within 3 s; separate call, may be missing
             r["watch_pct"] = pct(r["watch_s"], r["len_s"])
         r["share_pct"], r["save_pct"] = pct(r.get("shares"), r.get("reach")), pct(r.get("saved"), r.get("reach"))
         r["at72h"] = (old.get(m["id"]) or {}).get("at72h")
-        if r["age_h"] >= 72 and not r["at72h"]:
-            r["at72h"] = {k: r.get(k) for k in ("age_h", "reach", "shares", "saved", "watch_s")}
+        if now - ts >= dt.timedelta(hours=72) and not r["at72h"]:
+            r["at72h"] = {k: r.get(k) for k in ("age_h", "reach", "shares", "saved", "watch_s", "skip_pct")}
         posts[m["id"]] = r
-    return posts
+    return {**{k: v for k, v in old.items() if k not in posts}, **posts}   # keep posts past the 100-post window
 
 
 def main(days=7, write=True, table=True):
@@ -68,7 +75,8 @@ def main(days=7, write=True, table=True):
     os.makedirs(os.path.dirname(JS), exist_ok=True)
     hist = json.load(open(JS, encoding="utf-8")).get("followers", {}) if os.path.exists(JS) else {}
     hist[day] = a["followers_count"]
-    json.dump(dict(updated=day, followers=hist, posts=posts), open(JS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(JS + ".tmp", "w", encoding="utf-8") as fo: json.dump(dict(updated=day, followers=hist, posts=posts), fo, ensure_ascii=False, indent=1)
+    os.replace(JS + ".tmp", JS)
     if not table: print("METRICS_SAVED", len(posts), "posts, followers", a["followers_count"]); return
     with open(os.path.join(ROOT, "reports", "insights.md"), "a", encoding="utf-8") as fo: fo.write(text + "\n")
 

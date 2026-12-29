@@ -5,7 +5,7 @@ TOKEN = "EAAfakeTOKENfakeTOKENfakeTOKEN123456"
 os.environ["IG_ACCESS_TOKEN"] = TOKEN
 TMP = tempfile.mkdtemp(); os.environ["KOOK_ROOT"] = TMP
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
-import igapi, sched, publish, reply
+import igapi, sched, publish, reply, insights, watchdog
 
 UTC = dt.timezone.utc
 NOW = dt.datetime(2027, 1, 5, 12, 7, tzinfo=UTC)   # 21:07 KST
@@ -134,6 +134,60 @@ class T(unittest.TestCase):
         self.sched(entry("101", "reel", DAY)); b = open(sched.PATH).read()
         self.assertIn("WOULD_PUBLISH", self.run_("today", "--dry")); self.assertEqual(open(sched.PATH).read(), b)
         self.assertTrue(all(m == "GET" for m, *_ in self.ig.posts))
+    def at(self, day, h, m): Clock.now_ = dt.datetime.fromisoformat(f"{day}T{h:02d}:{m:02d}:00+09:00").astimezone(UTC)
+    def test_pull_forward_lost_state_keeps_next_day(self):   # audit 2026-12-30, finding 3
+        self.sched(entry("101", "reel", DAY, False), entry("102", "reel", "2027-01-06"), entry("103", "reel", "2027-01-07"))
+        with open(sched.PATH) as f: old = f.read()
+        self.assertIn("PULLED_FORWARD 102", self.run_("today"))
+        with open(sched.PATH, "w") as f: f.write(old)
+        self.at(DAY, 22, 37); self.assertIn("ALREADY", self.run_("today")); self.assertEqual((self.st("102")["date"], self.st("101")["date"]), (DAY, "2027-01-06"))
+        self.at("2027-01-06", 21, 7); self.assertIn("PUBLISHED 103", self.run_("today")); self.assertEqual(self.ig.n_publish(), 2)
+    def test_pull_forward_killed_after_post_keeps_next_day(self):
+        self.sched(entry("101", "reel", DAY, False), entry("102", "reel", "2027-01-06"), entry("103", "reel", "2027-01-07")); real = igapi._once
+        def boom(m, path, p):
+            if path.startswith("m") and "/" not in path: raise KeyboardInterrupt
+            return real(m, path, p)
+        with mock.patch.object(igapi, "_once", boom), self.assertRaises(KeyboardInterrupt): self.run_("today")
+        self.assertEqual((self.st("102")["date"], self.st("101")["date"]), (DAY, "2027-01-06"))
+        self.at("2027-01-06", 21, 7); self.assertIn("PUBLISHED 103", self.run_("today"))
+    def test_same_error_two_days_pauses(self):
+        self.sched(entry("101", "reel", DAY)); self.ig.fail["media"] = (400, json.dumps(dict(error=dict(code=9007, message="x"))))
+        for d, h in ((DAY, 21), (DAY, 22), ("2027-01-06", 21)):
+            self.at(d, h, 7); self.run_("today"); self.assertFalse(os.path.exists(igapi.PAUSE))
+        self.at("2027-01-06", 22, 37); self.run_("today")
+        with open(igapi.PAUSE) as f: self.assertTrue(f.read().startswith("REPEAT_FAIL"))
+        with open(publish.RUNLOG) as f: self.assertEqual(len(f.readlines()), 4)
+    def test_account_limit_pauses(self):
+        self.sched(entry("101", "reel", DAY)); self.ig.fail["media"] = (400, json.dumps(dict(error=dict(code=368, message="x")))); self.run_("today")
+        with open(igapi.PAUSE) as f: self.assertTrue(f.read().startswith("ACCOUNT"))
+    def test_verify_notices_a_removed_post(self):
+        self.sched(entry("101", "reel", DAY)); self.run_("today"); self.assertIn("VERIFIED 1", self.run_("verify"))
+        self.ig.media.clear(); self.assertIn("GONE 101 reel", self.run_("verify")); self.assertEqual(self.code, 1); self.assertTrue(os.path.exists(igapi.PAUSE))
+    def cli(self, *a):
+        import subprocess
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(sched.__file__), "sched.py"), *a], capture_output=True, text=True, env={**os.environ, "KOOK_ROOT": TMP}); return r.stdout + r.stderr
+    def test_schedule_commands(self):
+        self.sched(entry("101", "carousel", "2099-01-05"), entry("102", "carousel", "2099-01-06"), dict(date="", no="064", type="reel", ko="h", post_no="", status="hold"))
+        self.assertIn("MOVE", self.cli("move", "102", "carousel", "2099-01-05")); self.assertEqual((self.st("102")["date"], self.st("101")["date"]), ("2099-01-05", "2099-01-06"))
+        self.assertIn("taken", self.cli("add", "111", "reel", "2099-01-06", "k", "A")); self.assertIn("ADDED 2099-01-07 111 reel 103", self.cli("add", "111", "reel", "2099-01-07", "k", "A"))
+        x = sched.load(); x[0].pop("review"); sched.save(x); self.assertIn("must start with", self.cli("approve", "101", "carousel"))
+        os.makedirs(os.path.join(TMP, "ops", "reviews"))
+        with open(os.path.join(TMP, "ops/reviews/101-carousel.md"), "w") as f: f.write("PASS 101 carousel\n")
+        self.assertIn("APPROVE", self.cli("approve", "101", "carousel")); self.assertIn("DROP", self.cli("drop", "101", "carousel")); self.assertEqual(self.st("101")["date"], "")
+    def test_one_post_without_insights(self):
+        self.ig.add("a", "FEED", NOW - dt.timedelta(hours=80)); self.ig.add("b", "FEED", NOW - dt.timedelta(hours=71, minutes=40)); self.sched(); real = self.ig.route
+        def route(m, path, q):
+            if path.endswith("insights"):
+                if path.startswith("m0"): raise urllib.error.HTTPError("u", 400, "x", {}, io.BytesIO(b'{"error":{"code":100}}'))
+                return dict(data=[dict(name="reach", values=[dict(value=5)])])
+            return real(m, path, q)
+        with mock.patch.object(self.ig, "route", route), contextlib.redirect_stdout(io.StringIO()): p = insights.collect(NOW)
+        self.assertEqual(list(p), ["m1"]); self.assertIsNone(p["m1"]["at72h"])
+    def test_watchdog_alerts_once(self):
+        def pub(d): x = entry("1", "reel", d); x["status"] = "published"; return x
+        base = dt.datetime(2027, 1, 5, 14, 10, tzinfo=UTC); s = [pub("2027-01-05")]   # last post and last push on 1/5
+        hits = [len(watchdog.problems(s, base - dt.timedelta(minutes=20), base + dt.timedelta(days=i))) for i in range(5)]
+        self.assertEqual(hits, [0, 0, 2, 0, 0])
     def test_dry_date_is_a_kst_day(self):
         self.sched(entry("101", "reel", DAY), entry("102", "reel", "2027-01-06")); Clock.now_ = NOW - dt.timedelta(days=5)
         self.assertIn(f"WOULD_PUBLISH {DAY} 101", self.run_("today", "--dry", "--date", DAY)); self.assertEqual(self.ig.n_publish(), 0)

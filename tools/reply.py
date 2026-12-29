@@ -97,7 +97,7 @@ def main(a):
             with open(a[1], encoding="utf-8") as f: post(json.load(f), dry)
         else: raise SystemExit(__doc__)
     except ApiError as e:
-        if e.needs_pause and not dry: igapi.write_pause(str(e))
+        if e.pause_kind and not dry: igapi.write_pause(str(e), e.pause_kind)
         raise SystemExit("ERROR " + redact(e))
 
 

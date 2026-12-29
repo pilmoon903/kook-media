@@ -2,9 +2,13 @@
 """content/schedule.json helper.
   python3 tools/sched.py status [days=14]        # upcoming days, readiness, holes, overdue, clashes
   python3 tools/sched.py built NNN reel|carousel # after building: status -> built (clears any old review)
-  python3 tools/sched.py approve NNN reel|carousel  # ONLY after the reviewer agent said PASS
-Approval stores a hash of the caption and media. Changing a file afterwards voids it."""
-import datetime as dt, glob, hashlib, json, os, sys
+  python3 tools/sched.py approve NNN reel|carousel  # needs ops/reviews/NNN-type.md whose first line is the reviewer's PASS line
+  python3 tools/sched.py add NNN reel|carousel DATE ko ARM  # new entry; post_no is given automatically (ARM: A, B or -)
+  python3 tools/sched.py move NNN reel|carousel DATE        # swaps with an unpublished entry already on DATE
+  python3 tools/sched.py drop NNN reel|carousel             # second FAIL: off the calendar
+  python3 tools/sched.py removed NNN reel|carousel          # the post is gone from Instagram and that is understood
+Never edit schedule.json by hand. Approval stores a hash of the caption and media. Changing a file afterwards voids it."""
+import datetime as dt, glob, hashlib, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from igapi import ROOT
 
@@ -62,6 +66,28 @@ def find(s, no, typ):
     return m[0]
 
 
+def redate(s, x, day):
+    """Put x on `day`. An unpublished entry already there takes x's old date, or the end of the calendar if that is past."""
+    old = x["date"]; mine = [y for y in s if y is not x and y["date"] == day and y["status"] != "published"]
+    x["date"] = day
+    for i, y in enumerate(mine):
+        if i == 0 and old > day: y["date"] = old
+        else: y["date"] = (dt.date.fromisoformat(max(z["date"] for z in s if z["date"])) + dt.timedelta(days=1)).isoformat()
+
+
+REEL_SEC = (30, 36)   # fixed in ops/STRATEGY.md
+
+
+def reel_seconds(x):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", files(x)[1][0]]))
+
+
+def reviewed(x):
+    p = os.path.join(ROOT, "ops", "reviews", f"{x['no']}-{x['type']}.md")
+    if not os.path.exists(p): return False
+    with open(p, encoding="utf-8") as f: return f.readline().split()[:3] == ["PASS", x["no"], x["type"]]
+
+
 def kst_now():
     return dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)
 
@@ -80,6 +106,8 @@ def status(days=14):
     for x in s:
         if x["date"] and x["date"] < t.isoformat() and x["status"] != "published":
             print("OVERDUE", x["date"], x["no"], x["type"], x["ko"], "->", not_ready(x) or "READY")
+    for x in s:
+        if x["date"] and not x["post_no"]: print("NO post_no", x["date"], x["no"], x["type"])
     nos = {}
     for x in s:
         if x["post_no"]: nos.setdefault(x["post_no"], set()).add(x["no"])
@@ -94,11 +122,41 @@ if __name__ == "__main__":
         s = load(); x = find(s, a[1], a[2]); d = digest(x)
         if x["status"] == "published": raise SystemExit("already published")
         if not d: raise SystemExit("files missing; build first")
+        if not x["post_no"]: raise SystemExit("no post_no: the number on screen would be empty")
         src = os.path.join(ROOT, "content", x["no"] + ".py")
-        if a[0] == "built" and os.path.exists(src) and os.path.getmtime(src) > min(map(os.path.getmtime, files(x)[1])):
-            raise SystemExit("content/%s.py is newer than the built files; rebuild first" % x["no"])
-        if a[0] == "built": x["status"] = "built"; x.pop("review", None)
-        elif x["status"] != "built": raise SystemExit("not built")
-        else: x["review"] = {"result": "pass", "date": kst_now().date().isoformat(), "sha": d}
+        if a[0] == "built":
+            if os.path.exists(src) and os.path.getmtime(src) > min(map(os.path.getmtime, files(x)[1])):
+                raise SystemExit("content/%s.py is newer than the built files; rebuild first" % x["no"])
+            if x["type"] == "reel" and needs_review(x) and not REEL_SEC[0] <= reel_seconds(x) <= REEL_SEC[1]:
+                raise SystemExit(f"reel is {reel_seconds(x):.1f}s, must be {REEL_SEC[0]}-{REEL_SEC[1]}s; back to the writer")
+            x["status"] = "built"; x.pop("review", None)
+        else:
+            if x["status"] != "built": raise SystemExit("not built")
+            if not reviewed(x): raise SystemExit(f"ops/reviews/{x['no']}-{x['type']}.md must start with: PASS {x['no']} {x['type']}")
+            x["review"] = {"result": "pass", "date": kst_now().date().isoformat(), "sha": d}
         save(s); print(a[0].upper(), x["no"], x["type"], d)
+    elif a[0] == "add":
+        s = load(); _, no, typ, day, ko, arm = a
+        if typ not in ("reel", "carousel") or not (no.isdigit() and len(no) == 3): raise SystemExit("usage: add NNN reel|carousel DATE ko ARM")
+        dt.date.fromisoformat(day)
+        if day < kst_now().date().isoformat(): raise SystemExit("date is in the past")
+        if any(x["date"] == day for x in s): raise SystemExit("that day is taken; use another date or `move`")
+        if any(x["no"] == no and x["type"] == typ for x in s): raise SystemExit("entry exists")
+        num = next((x["post_no"] for x in s if x["no"] == no and x["post_no"]), None) or \
+            f"{max(int(x['post_no']) for x in s if x['post_no']) + 1:03d}"
+        x = dict(date=day, time_kst="21:00", no=no, type=typ, ko=ko, status="todo", post_no=num)
+        if arm != "-": x["arm"] = arm
+        i = next((i for i, y in enumerate(s) if not y["date"]), len(s)); s.insert(i, x); save(s); print("ADDED", day, no, typ, num)
+    elif a[0] in ("move", "drop", "removed"):
+        s = load(); x = find(s, a[1], a[2])
+        if a[0] == "removed":
+            if x["status"] != "published": raise SystemExit("not published")
+            x["removed"] = True
+        elif x["status"] == "published": raise SystemExit("already published")
+        elif a[0] == "drop": x["status"] = "dropped"; x["date"] = ""; x.pop("review", None)
+        else:
+            dt.date.fromisoformat(a[3])
+            if any(y["date"] == a[3] and y["status"] == "published" for y in s): raise SystemExit("a published post is on that day")
+            redate(s, x, a[3])
+        save(s); print(a[0].upper(), x["no"], x["type"], x["date"])
     else: raise SystemExit(__doc__)

@@ -30,9 +30,12 @@ class ApiError(Exception):
         super().__init__(redact(msg)); self.code = code; self.status = status
 
     @property
-    def needs_pause(self):
-        """Token dead or developer account blocked: nothing will work until a person fixes it."""
-        return self.code == 190 or "API access blocked" in str(self)
+    def pause_kind(self):
+        """Errors that no retry can fix. '' for everything else."""
+        if self.code == 190: return "TOKEN"          # token dead
+        if "API access blocked" in str(self): return "BLOCKED"   # developer account needs its owner
+        if self.code == 368: return "ACCOUNT"        # account temporarily limited by Instagram
+        return ""
 
 
 def _open(req, timeout=60):   # single network exit; tests replace this
@@ -70,8 +73,17 @@ def ig_user_id():
     return os.environ.get("IG_USER_ID", "17841423400224093")  # @kook_kook.zip
 
 
-def write_pause(reason):
+PAUSE_KINDS = {   # first word of ops/PAUSE -> when a run may delete the file
+    "TOKEN": "`publish.py check` prints OK",
+    "BLOCKED": "`publish.py check` prints OK",
+    "ACCOUNT": "`publish.py verify` prints VERIFIED (or the missing post was marked with `sched.py removed`), and at least 24 h have passed",
+    "REPEAT_FAIL": "the cause is found and fixed, and `publish.py reel|post NNN --check` prints container ready",
+    "CONTENT": "the wrong post was answered with a correction, and the rule is in ops/LESSONS.md",
+}
+
+
+def write_pause(reason, kind):
     os.makedirs(os.path.dirname(PAUSE), exist_ok=True)
     with open(PAUSE, "w", encoding="utf-8") as f:
-        f.write(time.strftime("%Y-%m-%d %H:%M UTC ", time.gmtime()) + redact(reason)[:600] + "\n")
-    print("PAUSE_WRITTEN ops/PAUSE")
+        f.write(f"{kind} {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}\n{redact(reason)[:600]}\nResume when: {PAUSE_KINDS[kind]}\n")
+    print("PAUSE_WRITTEN ops/PAUSE", kind)

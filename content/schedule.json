@@ -233,7 +233,7 @@
   "review": {
    "result": "pass",
    "date": "2026-12-30",
-   "sha": "890e7b10bbe71c91"
+   "sha": "df17851a6b257662"
   }
  },
  {
@@ -252,7 +252,7 @@
   "review": {
    "result": "pass",
    "date": "2026-12-30",
-   "sha": "1b80644009dad363"
+   "sha": "d70783328a1ddf20"
   }
  },
  {
@@ -270,7 +270,7 @@
   "review": {
    "result": "pass",
    "date": "2026-12-30",
-   "sha": "33e92cb730d4f0cc"
+   "sha": "87cabdb09c62a2e2"
   }
  },
  {
@@ -289,7 +289,7 @@
   "review": {
    "result": "pass",
    "date": "2026-12-30",
-   "sha": "6b73c1983b10a518"
+   "sha": "c437554eae5fa4ab"
   }
  },
  {
@@ -307,7 +307,7 @@
   "arm": "B"
  },
  {
-  "date": "2027-01-06",
+  "date": "2027-01-07",
   "time_kst": "21:00",
   "no": "102",
   "type": "carousel",
@@ -321,11 +321,11 @@
   "review": {
    "result": "pass",
    "date": "2026-12-30",
-   "sha": "acffae06e55254f8"
+   "sha": "7f44c86fde800e55"
   }
  },
  {
-  "date": "2027-01-07",
+  "date": "2027-01-06",
   "time_kst": "21:00",
   "no": "105",
   "type": "reel",
@@ -408,7 +408,7 @@
   "arm": "A"
  },
  {
-  "date": "2027-01-13",
+  "date": "2027-01-14",
   "time_kst": "21:00",
   "no": "106",
   "type": "carousel",
@@ -421,7 +421,7 @@
   "post_no": "015"
  },
  {
-  "date": "2027-01-14",
+  "date": "2027-01-13",
   "time_kst": "21:00",
   "no": "110",
   "type": "reel",
