@@ -9,6 +9,8 @@ effort: high
 
 먼저 읽을 것: `ops/STRATEGY.md`, `ops/LESSONS.md`, `ops/backlog.json`, `reports/metrics.json`, `content/schedule.json`.
 
+**먼저 톤을 통과해야 한다(소유자 지시):** 신선하고 귀여운 것만. 욕, 비난, 무시, 배신, 질투가 뜻이거나 자극적인 표현은 점수가 높아도 제안하지 않는다. 기준은 `ops/STRATEGY.md`의 "톤".
+
 소재를 고르는 기준(각 0~2점, 합 10점)
 1. 직역만 들어도 웃긴가  2. 그림이 바로 떠오르는가  3. 보낼 친구가 떠오르는가  4. 한국인이 요즘 실제로 쓰는가  5. 이미 다룬 것과 겹치지 않는가
 
