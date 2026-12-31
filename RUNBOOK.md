@@ -52,6 +52,8 @@ then without `--preview`, look at the results, `python3 tools/sched.py built 006
 commit + push to `media`. The CC BY photo needs its credit line in the caption. On 12/31 there is nothing to build.
 
 ### Content rules
+- TONE COMES FIRST (owner, 2026-12-31): fresh and cute, never negative or sensational. The gate is the "톤" section of
+  `ops/STRATEGY.md`; a topic or joke that fails it is not used, whatever its score.
 - Research the expression first (WebSearch): real meaning, usage, and the ORIGIN. If the origin is
   uncertain, say so in `origin.note` ("* Origin unclear. Folk explanation."). Never invent dates or sources.
 - Rules: every Korean sentence gets [romanization]; English is short and witty; tone is playful but never

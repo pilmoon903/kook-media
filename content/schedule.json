@@ -279,6 +279,20 @@
  {
   "date": "2027-01-04",
   "time_kst": "21:00",
+  "no": "111",
+  "type": "reel",
+  "ko": "입이 귀에 걸리다",
+  "rom": "ibi gwie geollida",
+  "literal": "Your mouth is hanging on your ears",
+  "meaning_ko": "입이 귀까지 올라갈 만큼 활짝 웃다",
+  "risk": "낮음",
+  "status": "todo",
+  "post_no": "012",
+  "arm": "A"
+ },
+ {
+  "date": "",
+  "time_kst": "21:00",
   "no": "103",
   "type": "reel",
   "ko": "얼굴이 두껍다",
@@ -286,17 +300,26 @@
   "literal": "Your face is thick",
   "meaning_ko": "뻔뻔하다",
   "risk": "낮음",
-  "status": "built",
-  "post_no": "012",
-  "arm": "A",
-  "review": {
-   "result": "pass",
-   "date": "2026-12-30",
-   "sha": "c437554eae5fa4ab"
-  }
+  "status": "dropped",
+  "post_no": "",
+  "arm": "A"
  },
  {
   "date": "2027-01-05",
+  "time_kst": "21:00",
+  "no": "112",
+  "type": "reel",
+  "ko": "파김치가 되다",
+  "rom": "pagimchiga doeda",
+  "literal": "Become green onion kimchi",
+  "meaning_ko": "녹초가 되다",
+  "risk": "낮음",
+  "status": "todo",
+  "post_no": "013",
+  "arm": "B"
+ },
+ {
+  "date": "",
   "time_kst": "21:00",
   "no": "104",
   "type": "reel",
@@ -305,8 +328,8 @@
   "literal": "Read and chew",
   "meaning_ko": "메시지를 읽고 무시",
   "risk": "낮음",
-  "status": "todo",
-  "post_no": "013",
+  "status": "dropped",
+  "post_no": "",
   "arm": "B"
  },
  {
@@ -426,6 +449,20 @@
  {
   "date": "2027-01-13",
   "time_kst": "21:00",
+  "no": "113",
+  "type": "reel",
+  "ko": "원숭이도 나무에서 떨어진다",
+  "rom": "wonsungido namueseo tteoreojinda",
+  "literal": "Even monkeys fall from trees",
+  "meaning_ko": "잘하는 사람도 실수한다",
+  "risk": "낮음",
+  "status": "todo",
+  "post_no": "019",
+  "arm": "B"
+ },
+ {
+  "date": "",
+  "time_kst": "21:00",
   "no": "110",
   "type": "reel",
   "ko": "삽질하다",
@@ -433,8 +470,8 @@
   "literal": "Shoveling",
   "meaning_ko": "헛수고하다",
   "risk": "낮음",
-  "status": "todo",
-  "post_no": "019",
+  "status": "dropped",
+  "post_no": "",
   "arm": "B"
  },
  {
