@@ -289,9 +289,14 @@
   "literal": "Your mouth is hanging on your ears",
   "meaning_ko": "입이 귀까지 올라갈 만큼 활짝 웃다",
   "risk": "낮음",
-  "status": "todo",
+  "status": "built",
   "post_no": "012",
-  "arm": "A"
+  "arm": "A",
+  "review": {
+   "result": "pass",
+   "date": "2027-01-01",
+   "sha": "f4dceb965ecd4138"
+  }
  },
  {
   "date": "",
