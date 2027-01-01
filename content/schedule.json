@@ -233,14 +233,17 @@
   "literal": "Your ears are thin",
   "meaning_ko": "남의 말에 잘 넘어간다",
   "risk": "낮음",
-  "status": "built",
+  "status": "published",
   "post_no": "010",
   "arm": "A",
   "review": {
    "result": "pass",
    "date": "2026-12-30",
    "sha": "df17851a6b257662"
-  }
+  },
+  "media_id": "18132502201930303",
+  "permalink": "https://www.instagram.com/reel/Dhpv_xYugnX/",
+  "published_at": "2027-01-01T12:00:12+0000"
  },
  {
   "date": "2027-01-02",
