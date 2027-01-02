@@ -40,7 +40,7 @@ What did you celebrate way too early? 👇
 #learnkorean #koreanslang #koreanphrases #koreanidioms #koreanfood''',
  # short version, target 30-36 s
  reel=[
-  [("Drinking the kimchi broth first?","Drinking the kimchi broth first?"),
+  [("Drinking the kimchee broth first?","Drinking the kimchi broth first?"),
    ("Kimchee kook boo-tuh mah-shin-dah.","gimchitguk<br><wbr>buteo masinda.")],
   [("Nobody offered you rice cake.","Nobody offered you rice cake."),
    ("You're on your second bowl.","You're on your second bowl.")],
