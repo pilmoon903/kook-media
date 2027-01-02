@@ -325,9 +325,14 @@
   "literal": "Become green onion kimchi",
   "meaning_ko": "녹초가 되다",
   "risk": "낮음",
-  "status": "todo",
+  "status": "built",
   "post_no": "013",
-  "arm": "B"
+  "arm": "B",
+  "review": {
+   "result": "pass",
+   "date": "2027-01-02",
+   "sha": "fe607af64fbc3ae9"
+  }
  },
  {
   "date": "",
