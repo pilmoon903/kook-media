@@ -255,14 +255,17 @@
   "literal": "Drinking the kimchi broth first",
   "meaning_ko": "일이 되기도 전에 기대한다",
   "risk": "낮음",
-  "status": "built",
+  "status": "published",
   "post_no": "011",
   "arm": "B",
   "review": {
    "result": "pass",
    "date": "2027-01-02",
    "sha": "3c5a89847fce9cf8"
-  }
+  },
+  "media_id": "18457144090131012",
+  "permalink": "https://www.instagram.com/reel/DhsU1duBOlo/",
+  "published_at": "2027-01-02T11:59:55+0000"
  },
  {
   "date": "2027-01-03",
